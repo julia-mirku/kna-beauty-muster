@@ -396,6 +396,24 @@ section[id]{scroll-margin-top:12px}
 /* soft same-palette transitions into and out of the powder band */
 #maenner{background:linear-gradient(to bottom,var(--plaster),var(--plaster-2) 220px)}
 #stimmen{background:linear-gradient(to bottom,var(--plaster-2) calc(100% - 220px),var(--plaster))}
+
+/* v12: compact visit block (hours | map), address strip, character backdrops */
+.visit{margin-top:40px;align-items:stretch}
+.visit .map{margin:0;aspect-ratio:auto;min-height:250px}
+.visit .map-svg{position:absolute;inset:0}
+.addr-strip{margin-top:22px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 34px;padding:22px 28px}
+.addr-strip h3{flex:none}
+.addr-strip .btns{margin:0 0 0 auto;padding:0}
+@media (max-width:900px){.visit .map{height:auto;aspect-ratio:4/3;min-height:0}.addr-strip .btns{margin:0}}
+.hero{position:relative;isolation:isolate;padding-bottom:84px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(247,244,245,.80),rgba(247,244,245,.90) 55%,var(--plaster)),url(img/lounge.jpg) center 40%/cover no-repeat}
+@media (max-width:900px){.hero{padding-bottom:30px}}
+#wachs{background:radial-gradient(ellipse 50% 46% at 90% 55%,#F3E6EE,rgba(243,230,238,0) 70%)}
+#brauen{background:radial-gradient(ellipse 50% 40% at 6% 50%,#F3E6EE,rgba(243,230,238,0) 70%)}
+#studio{background:radial-gradient(ellipse 50% 44% at 94% 55%,#F3E6EE,rgba(243,230,238,0) 70%)}
+.ek-ph{padding:14px;background:#fff;box-shadow:var(--sh)}
+.ek-ph img{border-radius:calc(var(--r) - 8px)}
+.kicker::before{width:30px}
 </style>
 </head>
 <body>
@@ -609,7 +627,14 @@ section[id]{scroll-margin-top:12px}
       <div class="step rv"><button data-zoom="img/way-house.jpg"><img src="img/way-house.jpg" alt="Das Haus im Grünen" data-alt="Das Haus im Grünen|The house among the trees|Дом среди деревьев" loading="lazy"></button><div><b><i>3</i><span data-l="de">Im Grünen</span><span data-l="en">Among the trees</span><span data-l="ru">Среди деревьев</span></b><span data-l="de">Das Haus steht etwas zurückversetzt zwischen Bäumen.</span><span data-l="en">The house stands a little set back among the trees.</span><span data-l="ru">Дом чуть в глубине участка.</span></div></div>
       <div class="step rv"><button data-zoom="img/way-door.jpg"><img src="img/way-door.jpg" alt="Eingang" data-alt="Eingang|Entrance|Вход" loading="lazy"></button><div><b><i>4</i><span data-l="de">Geschafft!</span><span data-l="en">There's the door</span><span data-l="ru">Вот и дверь</span></b><span data-l="de">Schwarze Tür mit Glaseinsätzen.</span><span data-l="en">The black door with glass panels.</span><span data-l="ru">Чёрная дверь со стеклянными вставками.</span></div></div>
     </div>
-    <figure class="map rv" translate="no">
+    <div class="visit">
+      <div class="box rv">
+        <h3><span data-l="de">Öffnungszeiten</span><span data-l="en">Opening hours</span><span data-l="ru">Часы работы</span></h3>
+        <div class="days" id="days"></div>
+        <div class="dayinfo"><span class="h" id="day-h"></span><span class="s" id="day-s"></span></div>
+        <div class="wknd"><span data-l="de"><b>Auch samstags und sonntags geöffnet</b> – 10:00 bis 19:30. Dienstag bis Donnerstag geschlossen.</span><span data-l="en"><b>Open on Saturdays and Sundays too</b> – 10:00 to 19:30. Closed Tuesday to Thursday.</span><span data-l="ru"><b>Открыто и по субботам, и по воскресеньям</b> – с 10:00 до 19:30. Со вторника по четверг закрыто.</span></div>
+      </div>
+      <figure class="map rv" translate="no">
 <svg class="map-svg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="mapt" xmlns="http://www.w3.org/2000/svg">
 <title id="mapt">Im Altried 1A, 8051 Zürich</title>
 <rect width="1000" height="560" fill="#F6F2F4"/>
@@ -638,14 +663,8 @@ section[id]{scroll-margin-top:12px}
       <a class="map-a" href="https://www.google.com/maps/search/?api=1&amp;query=Im+Altried+1A,+8051+Z%C3%BCrich" target="_blank" rel="noopener" aria-label="Google Maps: Im Altried 1A, 8051 Zürich"></a>
       <span class="map-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span data-l="de">In Google Maps öffnen</span><span data-l="en">Open in Google Maps</span><span data-l="ru">Открыть в Google Картах</span></span>
     </figure>
-    <div class="visit">
-      <div class="box rv">
-        <h3><span data-l="de">Öffnungszeiten</span><span data-l="en">Opening hours</span><span data-l="ru">Часы работы</span></h3>
-        <div class="days" id="days"></div>
-        <div class="dayinfo"><span class="h" id="day-h"></span><span class="s" id="day-s"></span></div>
-        <div class="wknd"><span data-l="de"><b>Auch samstags und sonntags geöffnet</b> – 10:00 bis 19:30. Dienstag bis Donnerstag geschlossen.</span><span data-l="en"><b>Open on Saturdays and Sundays too</b> – 10:00 to 19:30. Closed Tuesday to Thursday.</span><span data-l="ru"><b>Открыто и по субботам, и по воскресеньям</b> – с 10:00 до 19:30. Со вторника по четверг закрыто.</span></div>
-      </div>
-      <div class="box addr rv">
+    </div>
+    <div class="box addr addr-strip rv">
         <h3>Kn’A Beauty</h3>
         <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Im Altried 1A<br>8051 Zürich</span></div>
         <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-l="de">Termine online – rund um die Uhr, mit Bestätigung.</span><span data-l="en">Book online – any time, with instant confirmation.</span><span data-l="ru">Онлайн-запись – в любое время, с мгновенным подтверждением.</span></div>
@@ -654,7 +673,6 @@ section[id]{scroll-margin-top:12px}
           <a class="btn btn-g" href="https://www.google.com/maps/search/?api=1&amp;query=Im+Altried+1A,+8051+Z%C3%BCrich" target="_blank" rel="noopener"><span data-l="de">Route planen</span><span data-l="en">Get directions</span><span data-l="ru">Построить маршрут</span></a>
         </div>
       </div>
-    </div>
   </div>
 </section>
 
