@@ -361,11 +361,41 @@ section[id]{scroll-margin-top:12px}
 .wstrip,.box,.rev,.mcard,.step,.pkg,.ek li,.sum{box-shadow:var(--sh)}
 .chip,.seg,.badge{box-shadow:var(--sh-s)}
 .sum{border-color:var(--line)}
-#maenner,#ekaterina,#stimmen{background:var(--plaster-2)}
+#ekaterina{background:var(--plaster-2)}
 .hero-ph{border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(85,44,70,.38)}
 .map{box-shadow:var(--sh)}
 .svc li.on{background:var(--blush)}
 .track{padding:22px 0 36px;margin:-22px 0 -32px}
+
+/* v11: hover everywhere, tap on touch */
+.box,.quote,.map,.ek li,.mcard,.pkg,.rev,.wstrip,.step,.ft-g>div,.slide p,.svc li,.days button,.facts a,.addr .row,.score,.tot{transition:transform .25s ease,box-shadow .25s ease,background .2s,border-color .2s,color .2s}
+@media (hover:hover){
+  .box:hover,.quote:hover{transform:translateY(-3px);box-shadow:0 20px 40px -22px rgba(85,44,70,.4);border-color:var(--blush-2)}
+  .wstrip.rv.in:hover,.step.rv.in:hover,.rev:hover,.ek li:hover,.pkg:hover{transform:translateY(-3px);box-shadow:0 20px 40px -22px rgba(85,44,70,.4)}
+  .wstrip:hover .px b,.mcard:hover i,.pkg:hover i{color:var(--plum-d)}
+  .days button:not(.on):hover{background:var(--blush);color:var(--plum-d)}
+  .facts a:hover{color:var(--plum);text-decoration-color:var(--plum)}
+  .addr .row:hover{color:var(--plum-d)}
+  .slide p:hover b{color:var(--plum)}
+  .map:hover{box-shadow:0 22px 44px -24px rgba(85,44,70,.45);border-color:var(--blush-2)}
+  .map:hover .map-go{background:var(--plum);color:#fff}
+  .ft-g>div:hover h4{color:var(--plum-d)}
+  .score:hover .n{color:var(--plum-d)}
+  .imp span:hover{color:var(--ink)}
+}
+@media (hover:none){
+  .box:active,.quote:active,.wstrip:active,.step:active,.rev:active,.ek li:active,.mcard:active,.pkg:active,.map:active{transform:scale(.985);box-shadow:0 14px 30px -20px rgba(85,44,70,.45);border-color:var(--blush-2)}
+  .svc li:active{background:var(--plaster-2)}
+  .days button:active,.chip:active,.btn:active,.nav-m a:active,.lang button:active{background:var(--blush);color:var(--plum-d)}
+  .btn-p:active,.sum .btn:active{background:var(--plum-d);color:#fff}
+}
+.map-a{position:absolute;inset:0;z-index:2;border-radius:inherit}
+.map-go{position:absolute;left:12px;top:12px;z-index:3;pointer-events:none;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--plum-d);font:600 13.5px var(--sans);box-shadow:var(--sh-s);transition:background .2s,color .2s}
+.map-go svg{width:15px;height:15px}
+.map{cursor:pointer}
+/* soft same-palette transitions into and out of the powder band */
+#maenner{background:linear-gradient(to bottom,var(--plaster),var(--plaster-2) 220px)}
+#stimmen{background:linear-gradient(to bottom,var(--plaster-2) calc(100% - 220px),var(--plaster))}
 </style>
 </head>
 <body>
@@ -605,6 +635,8 @@ section[id]{scroll-margin-top:12px}
 <g class="map-pin"><circle cx="500" cy="291" r="22" fill="#6E3C5C" opacity=".13"/><path d="M500 287 c0 0 -15 -13 -15 -25 a15 15 0 0 1 30 0 c0 12 -15 25 -15 25z" fill="#6E3C5C" stroke="#F6F3EF" stroke-width="2.5"/><circle cx="500" cy="262" r="5.5" fill="#F6F3EF"/><g transform="translate(526 289)"><rect x="0" y="-27" width="150" height="50" rx="12" fill="#F6F3EF" stroke="#E8C9D7" stroke-width="1.5"/><text x="14" y="-6" class="map-nm">Kn’A Beauty</text><text x="14" y="12" class="map-sm">Im Altried 1A</text></g></g>
 </svg>
       <figcaption>© OpenStreetMap</figcaption>
+      <a class="map-a" href="https://www.google.com/maps/search/?api=1&amp;query=Im+Altried+1A,+8051+Z%C3%BCrich" target="_blank" rel="noopener" aria-label="Google Maps: Im Altried 1A, 8051 Zürich"></a>
+      <span class="map-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span data-l="de">In Google Maps öffnen</span><span data-l="en">Open in Google Maps</span><span data-l="ru">Открыть в Google Картах</span></span>
     </figure>
     <div class="visit">
       <div class="box rv">
