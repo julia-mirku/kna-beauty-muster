@@ -304,7 +304,17 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;borde
 @media (max-width:900px){.visit{grid-template-columns:1fr}}
 @media (max-width:420px){.days button{font-size:14px;padding:12px 0}}
 
-footer{padding:56px 0 40px}
+footer{padding:30px 0 22px}
+.ft2{display:flex;align-items:center;justify-content:space-between;gap:16px 40px;flex-wrap:wrap}
+.ft2 .logo{font-size:24px}
+.ft2-b p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.ft2-i{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+.ft2 .btn{padding:12px 22px;font-size:15px}
+footer .imp{margin-top:18px;padding-top:14px;font-size:13px;gap:4px 20px}
+footer .mk2{margin-left:auto}
+@media (max-width:900px){footer .mk2{margin-left:0}}
+@media (hover:hover){.ft2-i:hover{color:var(--ink)}}
+
 .ft{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .ft .logo{font-size:28px}
 .ft p{margin:6px 0 0;color:var(--muted);font-size:15px}
@@ -622,10 +632,10 @@ section[id]{scroll-margin-top:12px}
     <h2><span data-l="de">So findest du uns auf Anhieb.</span><span data-l="en">Find us first time, every time.</span><span data-l="ru">Найдёте с первого раза.</span></h2>
     <p class="lead"><span data-l="de">Das Studio liegt ruhig in einer Wohnsiedlung in Zürich, Kreis 12. Diese vier Bilder zeigen dir den Weg.</span><span data-l="en">The studio is tucked away in a quiet residential area of Zurich, District 12. These four photos show you the way.</span><span data-l="ru">Студия спряталась в тихом жилом квартале Цюриха (район 12). Эти четыре фото покажут дорогу.</span></p></div>
     <div class="way">
-      <div class="step rv"><button class="crop" data-zoom="img/way-parking.jpg"><img src="img/way-parking.jpg" alt="Besucherparkplätze" data-alt="Besucherparkplätze|Visitor parking|Гостевая парковка" loading="lazy"></button><div><b><i>1</i><span data-l="de">Mit Bus &amp; Tram oder Auto</span><span data-l="en">By bus, tram or car</span><span data-l="ru">Автобусом, трамваем или на машине</span></b><span data-l="de">Die Haltestelle Altried ist ganz nah.<br>Besucherparkplätze für Nr.&nbsp;1 und&nbsp;3.</span><span data-l="en">The Altried stop is just round the corner.<br>Visitor parking for Nos.&nbsp;1 and&nbsp;3.</span><span data-l="ru">Остановка Altried совсем рядом.<br>Гостевая парковка для домов №&nbsp;1 и&nbsp;3.</span></div></div>
-      <div class="step rv"><button data-zoom="img/way-path.jpg"><img src="img/way-path.jpg" alt="Weg entlang der Backsteinhäuser" data-alt="Weg entlang der Backsteinhäuser|Path past the red-brick houses|Дорожка вдоль кирпичных домов" loading="lazy"></button><div><b><i>2</i><span data-l="de">Dem Weg folgen</span><span data-l="en">Follow the path</span><span data-l="ru">Вдоль дорожки</span></b><span data-l="de">Vorbei an den roten Backsteinhäusern.</span><span data-l="en">Past the red-brick houses.</span><span data-l="ru">Мимо домов из красного кирпича.</span></div></div>
-      <div class="step rv"><button data-zoom="img/way-house.jpg"><img src="img/way-house.jpg" alt="Das Haus im Grünen" data-alt="Das Haus im Grünen|The house among the trees|Дом среди деревьев" loading="lazy"></button><div><b><i>3</i><span data-l="de">Im Grünen</span><span data-l="en">Among the trees</span><span data-l="ru">Среди деревьев</span></b><span data-l="de">Das Haus steht etwas zurückversetzt zwischen Bäumen.</span><span data-l="en">The house stands a little set back among the trees.</span><span data-l="ru">Дом чуть в глубине участка.</span></div></div>
-      <div class="step rv"><button data-zoom="img/way-door.jpg"><img src="img/way-door.jpg" alt="Eingang" data-alt="Eingang|Entrance|Вход" loading="lazy"></button><div><b><i>4</i><span data-l="de">Geschafft!</span><span data-l="en">There's the door</span><span data-l="ru">Вот и дверь</span></b><span data-l="de">Schwarze Tür mit Glaseinsätzen.</span><span data-l="en">The black door with glass panels.</span><span data-l="ru">Чёрная дверь со стеклянными вставками.</span></div></div>
+      <div class="step rv"><button class="crop" data-zoom="img/way-parking.jpg"><img src="img/way-parking.jpg" alt="Besucherparkplätze" data-alt="Besucherparkplätze|Visitor parking|Гостевая парковка" loading="lazy"></button><div><b><span data-l="de">Mit Bus &amp; Tram oder Auto</span><span data-l="en">By bus, tram or car</span><span data-l="ru">Автобусом, трамваем или на машине</span></b><span data-l="de">Die Haltestelle Altried ist ganz nah.<br>Besucherparkplätze für Nr.&nbsp;1 und&nbsp;3.</span><span data-l="en">The Altried stop is just round the corner.<br>Visitor parking for Nos.&nbsp;1 and&nbsp;3.</span><span data-l="ru">Остановка Altried совсем рядом.<br>Гостевая парковка для домов №&nbsp;1 и&nbsp;3.</span></div></div>
+      <div class="step rv"><button data-zoom="img/way-path.jpg"><img src="img/way-path.jpg" alt="Weg entlang der Backsteinhäuser" data-alt="Weg entlang der Backsteinhäuser|Path past the red-brick houses|Дорожка вдоль кирпичных домов" loading="lazy"></button><div><b><span data-l="de">Dem Weg folgen</span><span data-l="en">Follow the path</span><span data-l="ru">Вдоль дорожки</span></b><span data-l="de">Vorbei an den roten Backsteinhäusern.</span><span data-l="en">Past the red-brick houses.</span><span data-l="ru">Мимо домов из красного кирпича.</span></div></div>
+      <div class="step rv"><button data-zoom="img/way-house.jpg"><img src="img/way-house.jpg" alt="Das Haus im Grünen" data-alt="Das Haus im Grünen|The house among the trees|Дом среди деревьев" loading="lazy"></button><div><b><span data-l="de">Im Grünen</span><span data-l="en">Among the trees</span><span data-l="ru">Среди деревьев</span></b><span data-l="de">Das Haus steht etwas zurückversetzt zwischen Bäumen.</span><span data-l="en">The house stands a little set back among the trees.</span><span data-l="ru">Дом чуть в глубине участка.</span></div></div>
+      <div class="step rv"><button data-zoom="img/way-door.jpg"><img src="img/way-door.jpg" alt="Eingang" data-alt="Eingang|Entrance|Вход" loading="lazy"></button><div><b><span data-l="de">Geschafft!</span><span data-l="en">There's the door</span><span data-l="ru">Вот и дверь</span></b><span data-l="de">Schwarze Tür mit Glaseinsätzen.</span><span data-l="en">The black door with glass panels.</span><span data-l="ru">Чёрная дверь со стеклянными вставками.</span></div></div>
     </div>
     <div class="visit">
       <div class="box rv">
@@ -680,16 +690,12 @@ section[id]{scroll-margin-top:12px}
 
 <footer>
   <div class="wrap">
-    <div class="ft">
-      <div><div class="logo">Kn<span style="color:var(--plum)">’</span>A Beauty</div><p><span data-l="de">Waxing · Brauen · Wimpern · Zürich</span><span data-l="en">Waxing · Brows · Lashes · Zurich</span><span data-l="ru">Эпиляция · Брови · Ресницы · Цюрих</span></p></div>
+    <div class="ft2">
+      <div class="ft2-b"><div class="logo">Kn<span style="color:var(--plum)">’</span>A Beauty</div><p><span data-l="de">Waxing · Brauen · Wimpern · Zürich</span><span data-l="en">Waxing · Brows · Lashes · Zurich</span><span data-l="ru">Эпиляция · Брови · Ресницы · Цюрих</span></p></div>
+      <p class="ft2-i">Im Altried 1A, 8051 Zürich<br><span data-l="de">Mo 10–17 · Fr 16:15–19:30 · Sa–So 10–19:30</span><span data-l="en">Mon 10–17 · Fri 16:15–19:30 · Sat–Sun 10–19:30</span><span data-l="ru">Пн 10–17 · Пт 16:15–19:30 · Сб–Вс 10–19:30</span></p>
+      <a class="btn btn-p" href="https://www.treatwell.ch/ort/kn-a-beauty/" target="_blank" rel="noopener"><span data-l="de">Termin buchen</span><span data-l="en">Book now</span><span data-l="ru">Записаться</span></a>
     </div>
-    <div class="ft-g" style="margin-top:30px">
-      <div><h4><span data-l="de">Adresse</span><span data-l="en">Address</span><span data-l="ru">Адрес</span></h4><p>Kn’A Beauty<br>Im Altried 1A<br>8051 Zürich</p></div>
-      <div><h4><span data-l="de">Öffnungszeiten</span><span data-l="en">Opening hours</span><span data-l="ru">Часы работы</span></h4><p><span data-l="de">Mo 10:00–17:00<br>Fr 16:15–19:30<br>Sa–So 10:00–19:30<br>Di–Do geschlossen</span><span data-l="en">Mon 10:00–17:00<br>Fri 16:15–19:30<br>Sat–Sun 10:00–19:30<br>Closed Tue–Thu</span><span data-l="ru">Пн 10:00–17:00<br>Пт 16:15–19:30<br>Сб–Вс 10:00–19:30<br>Вт–Чт закрыто</span></p></div>
-      <div><h4><span data-l="de">Termin</span><span data-l="en">Appointments</span><span data-l="ru">Запись</span></h4><p><span data-l="de">Online über Treatwell, rund um die Uhr.</span><span data-l="en">Online via Treatwell, any time.</span><span data-l="ru">Онлайн через Treatwell, круглосуточно.</span></p><a class="btn btn-p" href="https://www.treatwell.ch/ort/kn-a-beauty/" target="_blank" rel="noopener"><span data-l="de">Termin buchen</span><span data-l="en">Book now</span><span data-l="ru">Записаться</span></a></div>
-    </div>
-    <div class="imp"><span><b>Impressum</b></span><span>Kn’A Beauty GmbH</span><span>Riedgarten 12, 8600 Dübendorf</span><span>UID CHE-149.857.172</span></div>
-    <div class="ft mk"><span data-l="de">Website-Entwurf von Julia &amp; Robin Mirku</span><span data-l="en">Website draft by Julia &amp; Robin Mirku</span><span data-l="ru">Черновик сайта от Julia &amp; Robin Mirku</span></div>
+    <div class="imp"><span><b>Impressum</b></span><span>Kn’A Beauty GmbH</span><span>Riedgarten 12, 8600 Dübendorf</span><span>UID CHE-149.857.172</span><span class="mk2"><span data-l="de">Website-Entwurf von Julia &amp; Robin Mirku</span><span data-l="en">Website draft by Julia &amp; Robin Mirku</span><span data-l="ru">Черновик сайта от Julia &amp; Robin Mirku</span></span></div>
   </div>
 </footer>
 
