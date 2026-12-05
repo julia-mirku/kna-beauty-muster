@@ -371,7 +371,7 @@ section[id]{scroll-margin-top:12px}
 .wstrip,.box,.rev,.mcard,.step,.pkg,.ek li,.sum{box-shadow:var(--sh)}
 .chip,.seg,.badge{box-shadow:var(--sh-s)}
 .sum{border-color:var(--line)}
-#ekaterina{background:var(--plaster-2)}
+#ekaterina{background:rgba(85,44,70,.05)}
 .hero-ph{border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(85,44,70,.38)}
 .map{box-shadow:var(--sh)}
 .svc li.on{background:var(--blush)}
@@ -404,8 +404,8 @@ section[id]{scroll-margin-top:12px}
 .map-go svg{width:15px;height:15px}
 .map{cursor:pointer}
 /* soft same-palette transitions into and out of the powder band */
-#maenner{background:linear-gradient(to bottom,var(--plaster),var(--plaster-2) 220px)}
-#stimmen{background:linear-gradient(to bottom,var(--plaster-2) calc(100% - 220px),var(--plaster))}
+#maenner{background:linear-gradient(to bottom,rgba(85,44,70,0),rgba(85,44,70,.05) 220px)}
+#stimmen{background:linear-gradient(to bottom,rgba(85,44,70,.05) calc(100% - 220px),rgba(85,44,70,0))}
 
 /* v12: compact visit block (hours | map), address strip, character backdrops */
 .visit{margin-top:40px;align-items:stretch}
@@ -416,11 +416,15 @@ section[id]{scroll-margin-top:12px}
 .addr-strip .btns{margin:0 0 0 auto;padding:0}
 @media (max-width:900px){.visit .map{height:auto;aspect-ratio:4/3;min-height:0}.addr-strip .btns{margin:0}}
 .hero{position:relative;isolation:isolate;padding-bottom:84px}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(247,244,245,.80),rgba(247,244,245,.90) 55%,var(--plaster)),url(img/lounge.jpg) center 40%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(247,244,245,.80),rgba(247,244,245,.90) 55%,rgba(247,244,245,.95)),url(img/lounge.jpg) center 40%/cover no-repeat;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
 @media (max-width:900px){.hero{padding-bottom:30px}}
 #wachs{background:radial-gradient(ellipse 50% 46% at 90% 55%,#F3E6EE,rgba(243,230,238,0) 70%)}
 #brauen{background:radial-gradient(ellipse 50% 40% at 6% 50%,#F3E6EE,rgba(243,230,238,0) 70%)}
 #studio{background:radial-gradient(ellipse 50% 44% at 94% 55%,#F3E6EE,rgba(243,230,238,0) 70%)}
+/* v14: настоящая фактура — венецианская штукатурка их стены (room-4), бесшовная плитка, слабо */
+:root{--kachel:520px}
+@media (max-width:700px){:root{--kachel:380px}}
+body{background-image:url(img/putz.webp);background-size:var(--kachel) var(--kachel);background-repeat:repeat}
 .ek-ph{padding:14px;background:#fff;box-shadow:var(--sh)}
 .ek-ph img{border-radius:calc(var(--r) - 8px)}
 .kicker::before{width:30px}
