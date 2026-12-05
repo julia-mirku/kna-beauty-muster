@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%236E3C5C%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Georgia%27 font-size=%2732%27 fill=%27%23fff%27 text-anchor=%27middle%27%3EK%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Mona+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Mona+Sans:wght@400;500;600;700;800&family=Alice&family=Ysabeau+Office:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --plaster:#ECE7E1; --plaster-2:#E4DDD5; --card:#F6F3EF; --ink:#2A221F; --muted:#6D625D; --line:#D3C9C0;
@@ -20,7 +20,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--plaster);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:var(--sans);color:var(--ink);background-color:var(--plaster);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .011' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .39  0 0 0 0 .35  0 0 0 .3 -.11'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");background-size:520px 520px;font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .52  0 0 0 0 .5  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");background-size:520px}
 main,header,footer,.draft{position:relative;z-index:1}
@@ -28,13 +28,13 @@ img{max-width:100%;display:block}
 a{color:inherit}
 :focus:not(:focus-visible){outline:none}
 :focus-visible{outline:2px solid var(--plum);outline-offset:3px;border-radius:8px}
-html[data-lang=de] [data-l=en], html[data-lang=en] [data-l=de]{display:none !important}
+html:not([data-lang=de]) [data-l=de], html:not([data-lang=en]) [data-l=en], html:not([data-lang=ru]) [data-l=ru]{display:none !important}
 .wrap{width:min(1180px,100% - 48px);margin-inline:auto}
 section{padding:60px 0}
 h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;margin:0}
-h2{font-size:clamp(34px,4.2vw,54px);line-height:1.08}
-h3{font-size:24px;line-height:1.2}
-.lead{font-size:19px;color:var(--muted);max-width:640px;margin:18px 0 0}
+h2{font-size:clamp(28px,3.3vw,42px);line-height:1.1}
+h3{font-size:21px;line-height:1.25}
+.lead{font-size:18px;color:var(--muted);max-width:640px;margin:18px 0 0}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--plum);margin-bottom:14px}
 .kicker::before{content:"";width:22px;height:2px;background:var(--plum);border-radius:2px}
 b,strong{font-weight:700}
@@ -75,8 +75,7 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;borde
 /* hero */
 .hero{padding:44px 0 60px;overflow-x:clip}
 .hero-g{display:grid;grid-template-columns:1.14fr 1fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(40px,4.4vw,64px);line-height:1.04}
-@media (min-width:901px){.hero h1 .under{white-space:nowrap}}
+.hero h1{font-size:clamp(36px,4vw,56px);line-height:1.06}
 .hero h1 em{font-style:normal;color:var(--plum)}
 .rating{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:26px}
 .stars{display:inline-flex;gap:2px;color:var(--plum)}
@@ -99,41 +98,16 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;borde
 @media (max-width:560px){.facts{grid-template-columns:1fr}}
 
 /* why */
-/* wax strips – the one idea */
-:root{--linen:#F6EFE3;--linen-d:#EADFCC;--weave:repeating-linear-gradient(90deg,rgba(120,92,64,.07) 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,rgba(120,92,64,.06) 0 1px,transparent 1px 5px)}
-.strips{display:grid;gap:26px;margin-top:46px}
-.wstrip{position:relative;display:grid;grid-template-columns:1fr auto;gap:12px 40px;align-items:center;padding:30px 92px 30px 36px;background:var(--weave),var(--linen);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(170,128,70,.16),0 16px 30px -22px rgba(42,34,31,.55)}
-.wstrip.rv.in{transform:rotate(var(--rot,0deg))}
-.wstrip:nth-child(1){--rot:-.7deg}.wstrip:nth-child(2){--rot:.5deg}.wstrip:nth-child(3){--rot:-.35deg}
-.wstrip h3{font-size:28px;line-height:1.15}
-.wstrip p{margin:8px 0 0;color:var(--muted);max-width:620px}
-.wstrip .px{text-align:right;white-space:nowrap;font-size:14px;color:var(--muted)}
-.wstrip .px b{display:block;font:400 32px/1.1 var(--serif);color:var(--plum)}
-.wstrip .end{position:absolute;top:0;right:0;bottom:0;width:58px;background:var(--weave),var(--linen-d);border-left:1.5px dashed rgba(110,60,92,.28);border-radius:0 10px 10px 0;transform-origin:left center;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;display:grid;place-items:center;color:var(--plum)}
-.wstrip .end svg{width:20px;height:20px}
-.wstrip.done{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
-@media (hover:hover){.wstrip.done:hover{transform:rotate(0deg) translateY(-3px);box-shadow:inset 0 0 0 1px rgba(170,128,70,.22),0 24px 40px -24px rgba(42,34,31,.6)}.wstrip.done:hover .end{transform:perspective(500px) rotateY(-38deg);box-shadow:-10px 0 18px -10px rgba(42,34,31,.35)}}
-@media (max-width:700px){.wstrip{grid-template-columns:1fr;padding:24px 66px 24px 22px}.wstrip .px{text-align:left}.wstrip .px b{display:inline;font-size:26px;margin-left:6px}.wstrip .end{width:44px}.wstrip h3{font-size:23px}}
+/* why cards */
+.strips{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.wstrip{display:flex;flex-direction:column;gap:8px;padding:22px 22px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);transition:transform .3s,box-shadow .3s,border-color .3s}
+.wstrip h3{font-size:20px;line-height:1.2}
+.wstrip p{margin:0;color:var(--muted);font-size:15.5px}
+.wstrip .px{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--muted)}
+.wstrip .px b{font-size:17px;color:var(--plum)}
+@media (hover:hover){.wstrip.done:hover{transform:translateY(-3px);box-shadow:0 18px 34px -24px rgba(42,34,31,.45);border-color:var(--blush-2)}}
+@media (max-width:900px){.strips{grid-template-columns:1fr}}
 
-/* hero strip */
-.hero h1 .under{position:relative;display:inline-block}
-.hero h1 .under em{border-radius:12px;transition:background-color 1.8s ease}
-.hero h1 .under.ripped em{animation:blush 2.2s ease-out}
-@keyframes blush{0%{background-color:rgba(232,201,215,.95)}100%{background-color:rgba(232,201,215,0)}}
-.strip{position:absolute;inset:-6px -40px -14px -12px;z-index:2;display:flex;align-items:center;font:inherit;border:0;padding:0 64px 0 22px;margin:0;background:var(--weave),var(--linen);border-radius:9px;box-shadow:inset 0 0 0 1px rgba(170,128,70,.2),0 14px 26px -16px rgba(42,34,31,.55);transform:rotate(-2deg);transform-origin:left center;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;color:var(--muted);text-align:left}
-.strip .print{font:italic 500 clamp(13px,1.25vw,17px)/1.3 var(--sans);color:#8C7B6F}
-.strip .tab{position:absolute;top:0;right:0;bottom:0;width:56px;background:var(--weave),var(--linen-d);border-left:1.5px dashed rgba(110,60,92,.3);border-radius:0 9px 9px 0;display:grid;place-items:center;color:var(--plum);transform-origin:left center;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.strip .tab svg{width:22px;height:22px}
-.strip .tab small{position:absolute;bottom:-26px;right:2px;font:700 13px var(--sans);color:var(--plum);white-space:nowrap;transform:rotate(2deg)}
-.strip.hint .tab{animation:nudge 1.4s ease-in-out .9s 1}
-@keyframes nudge{0%,100%{transform:none}35%{transform:perspective(400px) rotateY(-40deg)}60%{transform:perspective(400px) rotateY(-14deg)}}
-@media (hover:hover){.strip:hover .tab{transform:perspective(400px) rotateY(-36deg)}}
-.strip.gone{transition:transform .5s cubic-bezier(.55,0,.8,.3),opacity .45s ease .05s;transform:translate(130%,-55%) rotate(16deg);opacity:0;pointer-events:none}
-.again{display:inline-flex;align-items:center;gap:6px;margin-left:14px;vertical-align:middle;font:600 14px var(--sans);color:var(--muted);background:none;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s .5s,background .2s,color .2s,border-color .2s}
-.again svg{width:14px;height:14px}
-.under.ripped + .again{opacity:1;pointer-events:auto}
-@media (hover:hover){.again:hover{background:var(--blush);color:var(--plum-d);border-color:var(--plum)}}
-@media (max-width:560px){.strip{inset:-5px -6px -7px -6px;padding:0 50px 0 12px}.strip .tab{width:44px}.again{display:flex;margin:12px 0 0;width:max-content}}
 
 /* planner */
 .planner{display:grid;grid-template-columns:1.35fr .9fr;gap:30px;margin-top:40px;align-items:start}
@@ -160,14 +134,14 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;borde
 .pkg.on{background:var(--blush);border-color:var(--plum)}
 @media (hover:hover){.pkg:hover{border-color:var(--plum);box-shadow:0 0 0 4px rgba(241,220,229,.7)}}
 .sum{position:sticky;top:calc(var(--hdr) + 18px);background:var(--ink);color:#F3EAE4;border-radius:var(--r);padding:28px;min-height:300px;display:flex;flex-direction:column}
-.sum h3{font-size:26px;color:#fff}
+.sum h3{font-size:22px;color:#fff}
 .sum ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px}
 .sum li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:7px}
 .sum li span:last-child{white-space:nowrap;color:#E3D4CB}
 .sum .empty{color:#BBAEA6;margin-top:14px;font-size:15px}
 .tot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:20px}
 .tot .t{font-size:14px;color:#BBAEA6}
-.tot .p{font-family:var(--serif);font-size:40px;line-height:1;color:#fff}
+.tot .p{font-family:var(--serif);font-size:32px;line-height:1;color:#fff}
 .tot .p small{font:600 15px var(--sans);color:#BBAEA6;margin-right:6px}
 .save{margin-top:14px;background:rgba(241,220,229,.12);border:1px solid rgba(241,220,229,.35);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.45;display:none}
 .save.show{display:block;animation:pop .35s ease}
@@ -186,7 +160,7 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;borde
 .svc li .n{font-weight:600;font-size:17px}
 .svc li .d{font-size:14px;color:var(--muted)}
 .svc li .pr{grid-row:span 2;align-self:center;text-align:right;white-space:nowrap}
-.svc li .pr b{font-family:var(--serif);font-weight:400;font-size:24px;transition:color .2s}
+.svc li .pr b{font-family:var(--serif);font-weight:400;font-size:20px;transition:color .2s}
 .svc li .pr s{display:block;font-size:13px;color:var(--muted)}
 .svc li.on{background:var(--blush)}
 .svc li.on .pr b{color:var(--plum)}
@@ -201,10 +175,10 @@ body.hh .bl-pic{top:24px}
 .cmp{position:relative;overflow:hidden;border-radius:var(--r);background:#ddd;user-select:none;-webkit-user-select:none;cursor:ew-resize;margin-inline:auto}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .cmp .after{clip-path:inset(0 0 0 var(--x,50%))}
-.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;background:var(--linen);transform:translateX(-2px);box-shadow:0 0 8px rgba(0,0,0,.18)}
-.cmp .knob{position:absolute;top:50%;left:var(--x,50%);width:34px;height:76px;margin:-38px 0 0 -17px;border-radius:8px;background:var(--weave),var(--linen);border:1.5px dashed rgba(110,60,92,.3);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);touch-action:none;cursor:grab;transition:box-shadow .2s,transform .2s}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px)}
+.cmp .knob{position:absolute;top:50%;left:var(--x,50%);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);touch-action:none;cursor:grab;transition:box-shadow .2s,transform .2s}
 .cmp .knob svg{width:20px;height:20px;color:var(--plum)}
-@media (hover:hover){.cmp .knob:hover{box-shadow:0 0 0 7px rgba(246,239,227,.45),0 6px 18px rgba(0,0,0,.25);transform:scale(1.06)}}
+@media (hover:hover){.cmp .knob:hover{box-shadow:0 0 0 7px rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.25);transform:scale(1.06)}}
 .cmp .lb{position:absolute;top:14px;font:700 12.5px var(--sans);padding:6px 10px;border-radius:999px;background:rgba(42,34,31,.72);color:#fff;pointer-events:none}
 .cmp .lb.l{left:14px}.cmp .lb.r{right:14px;background:rgba(110,60,92,.85)}
 .cmp.single{cursor:zoom-in}
@@ -260,7 +234,7 @@ body.hh .bl-pic{top:24px}
 /* reviews */
 .rv-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
 .score{display:flex;align-items:center;gap:16px}
-.score .n{font-family:var(--serif);font-size:64px;line-height:1;color:var(--plum)}
+.score .n{font-family:var(--serif);font-size:48px;line-height:1;color:var(--plum)}
 .score div{font-size:15px;color:var(--muted)}
 .rev{flex:0 0 calc((100% - 44px)/3);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s,box-shadow .2s}
 .rev p{margin:0;font-size:16.5px;line-height:1.55}
@@ -298,7 +272,7 @@ body.hh .bl-pic{top:24px}
 .days button.on{background:var(--blush);border-color:var(--plum);color:var(--plum-d)}
 @media (hover:hover){.days button:hover{border-color:var(--plum)}}
 .dayinfo{margin-top:18px;display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.dayinfo .h{font-family:var(--serif);font-size:34px}
+.dayinfo .h{font-family:var(--serif);font-size:28px}
 .dayinfo .s{font-size:15px;color:var(--muted)}
 .wknd{margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--blush);color:var(--plum-d);font-size:15px}
 .addr{display:flex;flex-direction:column;gap:14px;font-size:16px}
@@ -310,7 +284,7 @@ body.hh .bl-pic{top:24px}
 
 footer{padding:56px 0 40px;border-top:1px solid var(--line)}
 .ft{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.ft .logo{font-size:34px}
+.ft .logo{font-size:28px}
 .ft p{margin:6px 0 0;color:var(--muted);font-size:15px}
 .ft .mk{font-size:13px;color:var(--muted);margin-top:26px}
 .ft .mk a{color:var(--muted)}
@@ -331,24 +305,26 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
 @media (max-width:400px){.hdr .btn .lg{display:none}.hdr .btn .sm{display:inline}}
 @media (max-width:560px){.hero-ph .tag{left:10px;bottom:10px;padding:8px 12px;font-size:12.5px;border-radius:12px}.hero-ph .tag b{font-size:13px}.hero-ph .tag>span{display:none}}
 @media (max-width:900px){.hero-ph{order:-1;aspect-ratio:16/10;border-radius:140px 140px var(--r) var(--r)}.hero-ph img{object-position:50% 60%}}
+html[data-lang=ru]{--serif:'Alice',Georgia,serif;--sans:'Ysabeau Office',system-ui,-apple-system,sans-serif}
+@media (max-width:900px){.bl{margin-top:calc(var(--hdr) + 18px)}}
 </style>
 </head>
 <body>
 
-<div class="draft" id="draft"><span data-l="de">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</span><span data-l="en">Website draft by Julia &amp; Robin Mirku · preview only – some links and features are not active yet.</span></div>
+<div class="draft" id="draft"><span data-l="de">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</span><span data-l="en">Website draft by Julia &amp; Robin Mirku · preview only – some links and features are not active yet.</span><span data-l="ru">Черновик сайта от Julia &amp; Robin Mirku · только для просмотра – некоторые ссылки и функции пока не работают.</span></div>
 
 <header id="hdr">
   <div class="wrap hdr">
     <a class="logo" href="#top">Kn<span>’</span>A Beauty</a>
     <nav>
-      <a href="#planer"><span data-l="de">Waxing</span><span data-l="en">Waxing</span></a>
-      <a href="#brauen"><span data-l="de">Brauen &amp; Wimpern</span><span data-l="en">Brows &amp; lashes</span></a>
-      <a href="#maenner"><span data-l="de">Für Männer</span><span data-l="en">For men</span></a>
-      <a href="#stimmen"><span data-l="de">Bewertungen</span><span data-l="en">Reviews</span></a>
-      <a href="#anfahrt"><span data-l="de">Anfahrt</span><span data-l="en">Find us</span></a>
+      <a href="#planer"><span data-l="de">Waxing</span><span data-l="en">Waxing</span><span data-l="ru">Восковая эпиляция</span></a>
+      <a href="#brauen"><span data-l="de">Brauen &amp; Wimpern</span><span data-l="en">Brows &amp; lashes</span><span data-l="ru">Брови и ресницы</span></a>
+      <a href="#maenner"><span data-l="de">Für Männer</span><span data-l="en">For men</span><span data-l="ru">Для мужчин</span></a>
+      <a href="#stimmen"><span data-l="de">Bewertungen</span><span data-l="en">Reviews</span><span data-l="ru">Отзывы</span></a>
+      <a href="#anfahrt"><span data-l="de">Anfahrt</span><span data-l="en">Find us</span><span data-l="ru">Как добраться</span></a>
     </nav>
-    <div class="lang" role="group" aria-label="Sprache" data-ar="Sprache|Language"><button data-set="de" class="on">DE</button><button data-set="en">EN</button></div>
-    <a class="btn btn-p" href="https://www.treatwell.ch/ort/kn-a-beauty/" target="_blank" rel="noopener"><span data-l="de"><span class="lg">Termin buchen</span><span class="sm">Buchen</span></span><span data-l="en"><span class="lg">Book now</span><span class="sm">Book</span></span></a>
+    <div class="lang" role="group" aria-label="Sprache" data-ar="Sprache|Language|Язык"><button data-set="de" class="on">DE</button><button data-set="en">EN</button><button data-set="ru">RU</button></div>
+    <a class="btn btn-p" href="https://www.treatwell.ch/ort/kn-a-beauty/" target="_blank" rel="noopener"><span data-l="de"><span class="lg">Termin buchen</span><span class="sm">Buchen</span></span><span data-l="en"><span class="lg">Book now</span><span class="sm">Book</span></span><span data-l="ru"><span class="lg">Записаться</span><span class="sm">Запись</span></span></a>
   </div>
 </header>
 
@@ -358,17 +334,17 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
 <section class="hero">
   <div class="wrap hero-g">
     <div class="rv">
-      <h1><span data-l="de">Seidig glatt.</span><span data-l="en">Silky smooth.</span><br><span class="under" id="under"><em><span data-l="de">Bis zu vier Wochen.</span><span data-l="en">Up to four weeks.</span></em><button class="strip hint" id="strip" type="button" aria-label="Wachsstreifen abziehen" data-ar="Wachsstreifen abziehen|Pull off the wax strip"><span class="print"><span data-l="de">Polymerwachs · hautschonend · auch bei Allergien</span><span data-l="en">Polymer wax · kind to skin · fine for allergies</span></span><span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg><small><span data-l="de">ziehen</span><span data-l="en">pull</span></small></span></button></span><button class="again" id="again" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-l="de">nochmal</span><span data-l="en">again</span></button></h1>
-      <p class="lead"><span data-l="de">Waxing mit <b>hautschonendem Polymerwachs</b> – ideal auch bei Allergien. Dazu Brauen- und Wimpernlifting mit einem Curl, der hält.</span><span data-l="en">Waxing with <b>skin-friendly polymer wax</b> – ideal even if you have allergies. Plus brow and lash lifts with a curl that holds.</span></p>
+      <h1><span data-l="de">Seidig glatt.<br><em>Bis zu vier Wochen.</em></span><span data-l="en">Silky smooth.<br><em>For up to four weeks.</em></span><span data-l="ru">Шёлковая гладкость.<br><em>До четырёх недель.</em></span></h1>
+      <p class="lead"><span data-l="de">Waxing mit <b>hautschonendem Polymerwachs</b> – ideal auch bei Allergien. Dazu Brauen- und Wimpernlifting mit einem Curl, der hält.</span><span data-l="en">Waxing with <b>skin-friendly polymer wax</b> – ideal even if you have allergies. Plus brow and lash lifts with a curl that holds.</span><span data-l="ru">Эпиляция <b>бережным полимерным воском</b> – подходит даже при аллергии. А ещё ламинирование бровей и ресниц с изгибом, который держится.</span></p>
       <div class="rating">
-        <span class="stars" aria-label="5 Sterne" data-ar="5 Sterne|5 stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span>
+        <span class="stars" aria-label="5 Sterne" data-ar="5 Sterne|5 stars|5 звёзд"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span>
         <span class="big">5.0</span>
-        <a class="badge" href="#stimmen" style="text-decoration:none"><span data-l="de">154 Bewertungen</span><span data-l="en">154 reviews</span></a>
+        <a class="badge" href="#stimmen" style="text-decoration:none"><span data-l="de">154 Bewertungen</span><span data-l="en">154 reviews</span><span data-l="ru">154 отзыва</span></a>
         <span class="badge">★ Top Rated 2026</span>
       </div>
       <div class="cta">
-        <a class="btn btn-p" href="https://www.treatwell.ch/ort/kn-a-beauty/" target="_blank" rel="noopener"><span data-l="de">Termin online buchen</span><span data-l="en">Book online</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-g" href="#planer"><span data-l="de">Preis berechnen</span><span data-l="en">Work out your price</span></a>
+        <a class="btn btn-p" href="https://www.treatwell.ch/ort/kn-a-beauty/" target="_blank" rel="noopener"><span data-l="de">Termin online buchen</span><span data-l="en">Book online</span><span data-l="ru">Записаться онлайн</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-g" href="#planer"><span data-l="de">Preis berechnen</span><span data-l="en">Work out your price</span><span data-l="ru">Рассчитать цену</span></a>
       </div>
       <div class="facts">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><a href="#anfahrt">Im Altried 1A, 8051 Zürich</a></div>
@@ -377,7 +353,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
     </div>
     <div class="hero-ph rv">
       <img src="img/window-station.jpg" alt="Wachsstation am Fenster" fetchpriority="high">
-      <div class="tag"><b><span data-l="de">Kostenloses WLAN &amp; Getränke</span><span data-l="en">Free Wi-Fi &amp; drinks</span></b><span data-l="de">Modern, gemütlich, sauber.</span><span data-l="en">Modern, cosy, spotless.</span></div>
+      <div class="tag"><b><span data-l="de">Kostenloses WLAN &amp; Getränke</span><span data-l="en">Free Wi-Fi &amp; drinks</span><span data-l="ru">Бесплатный Wi-Fi и напитки</span></b><span data-l="de">Modern, gemütlich, sauber.</span><span data-l="en">Modern, cosy, spotless.</span><span data-l="ru">Современно, уютно, чисто.</span></div>
     </div>
   </div>
 </section>
@@ -385,18 +361,18 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
 <!-- WHY -->
 <section id="wachs">
   <div class="wrap">
-    <div class="rv"><span class="kicker"><span data-l="de">Was hier anders ist</span><span data-l="en">What's different here</span></span>
-    <h2><span data-l="de">Sanft zur Haut.<br>Gründlich am Haar.</span><span data-l="en">Gentle on skin.<br>Thorough on hair.</span></h2></div>
+    <div class="rv"><span class="kicker"><span data-l="de">Was hier anders ist</span><span data-l="en">What's different here</span><span data-l="ru">Что здесь по-другому</span></span>
+    <h2><span data-l="de">Sanft zur Haut.<br>Gründlich am Haar.</span><span data-l="en">Gentle on skin.<br>Thorough on hair.</span><span data-l="ru">Бережно к коже.<br>Тщательно к волоскам.</span></h2></div>
     <div class="strips">
-      <article class="wstrip rv"><div><h3><span data-l="de">Polymerwachs</span><span data-l="en">Polymer wax</span></h3>
-        <p><span data-l="de">Hautschonend und ideal auch für Allergikerinnen und Allergiker. Für Gesicht und Körper – für Frauen und Männer.</span><span data-l="en">Kind to the skin and ideal for people with allergies. For face and body – for women and men.</span></p></div>
-        <div class="px"><span data-l="de">Achseln ab</span><span data-l="en">Underarms from</span> <b>CHF 30</b></div><span class="end" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></span></article>
-      <article class="wstrip rv"><div><h3><span data-l="de">SPA-Ritual gegen eingewachsene Haare</span><span data-l="en">Spa ritual against ingrown hairs</span></h3>
-        <p><span data-l="de">Enzympeeling und Beruhigungsmaske nach dem Waxing – damit die Haut glatt und ruhig bleibt.</span><span data-l="en">An enzyme peel and soothing mask after waxing – so your skin stays smooth and calm.</span></p></div>
-        <div class="px"><span data-l="de">Brazilian + Ritual ab</span><span data-l="en">Brazilian + ritual from</span> <b>CHF 100</b></div><span class="end" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></span></article>
-      <article class="wstrip rv"><div><h3><span data-l="de">Lash Lifting mit starkem Curl</span><span data-l="en">Lash lift with a strong curl</span></h3>
-        <p><span data-l="de">Ein lang anhaltender Schwung – auch bei sehr geraden oder schweren Wimpern. Inklusive Färben.</span><span data-l="en">A long-lasting lift – even on very straight or heavy lashes. Tint included.</span></p></div>
-        <div class="px"><span data-l="de">1 Std. 20 Min.</span><span data-l="en">1 h 20 min</span> <b>CHF 70</b></div><span class="end" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></span></article>
+      <article class="wstrip rv"><div><h3><span data-l="de">Polymerwachs</span><span data-l="en">Polymer wax</span><span data-l="ru">Полимерный воск</span></h3>
+        <p><span data-l="de">Hautschonend und ideal auch für Allergikerinnen und Allergiker. Für Gesicht und Körper – für Frauen und Männer.</span><span data-l="en">Kind to the skin and ideal for people with allergies. For face and body – for women and men.</span><span data-l="ru">Бережный к коже и подходит людям с аллергией. Для лица и тела – для женщин и мужчин.</span></p></div>
+        <div class="px"><span data-l="de">Achseln ab</span><span data-l="en">Underarms from</span><span data-l="ru">Подмышки от</span> <b>CHF 30</b></div></article>
+      <article class="wstrip rv"><div><h3><span data-l="de">SPA-Ritual gegen eingewachsene Haare</span><span data-l="en">Spa ritual against ingrown hairs</span><span data-l="ru">SPA-ритуал против вросших волос</span></h3>
+        <p><span data-l="de">Enzympeeling und Beruhigungsmaske nach dem Waxing – damit die Haut glatt und ruhig bleibt.</span><span data-l="en">An enzyme peel and soothing mask after waxing – so your skin stays smooth and calm.</span><span data-l="ru">Энзимный пилинг и успокаивающая маска после эпиляции – чтобы кожа оставалась гладкой и спокойной.</span></p></div>
+        <div class="px"><span data-l="de">Brazilian + Ritual ab</span><span data-l="en">Brazilian + ritual from</span><span data-l="ru">Бразильская + ритуал от</span> <b>CHF 100</b></div></article>
+      <article class="wstrip rv"><div><h3><span data-l="de">Lash Lifting mit starkem Curl</span><span data-l="en">Lash lift with a strong curl</span><span data-l="ru">Ламинирование ресниц с сильным изгибом</span></h3>
+        <p><span data-l="de">Ein lang anhaltender Schwung – auch bei sehr geraden oder schweren Wimpern. Inklusive Färben.</span><span data-l="en">A long-lasting lift – even on very straight or heavy lashes. Tint included.</span><span data-l="ru">Стойкий изгиб – даже на очень прямых или тяжёлых ресницах. Окрашивание включено.</span></p></div>
+        <div class="px"><span data-l="de">1 Std. 20 Min.</span><span data-l="en">1 h 20 min</span><span data-l="ru">1 ч 20 мин</span> <b>CHF 70</b></div></article>
     </div>
   </div>
 </section>
@@ -404,21 +380,21 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
 <!-- PLANNER -->
 <section id="planer">
   <div class="wrap">
-    <div class="rv"><span class="kicker"><span data-l="de">Waxing-Planer</span><span data-l="en">Waxing planner</span></span>
-    <h2><span data-l="de">Wähle deine Zonen –<br>wir rechnen mit.</span><span data-l="en">Pick your areas –<br>we'll do the maths.</span></h2>
-    <p class="lead"><span data-l="de">Preis und Dauer sofort sehen. Passt ein Paket, zeigen wir dir, wie viel du sparst.</span><span data-l="en">See price and time instantly. If a package fits, we'll show you how much you save.</span></p>
-    <div class="seg" role="tablist"><button class="on" data-mode="w"><span data-l="de">Für Frauen</span><span data-l="en">For women</span></button><button data-mode="m"><span data-l="de">Für Männer</span><span data-l="en">For men</span></button></div>
+    <div class="rv"><span class="kicker"><span data-l="de">Waxing-Planer</span><span data-l="en">Waxing planner</span><span data-l="ru">Планировщик эпиляции</span></span>
+    <h2><span data-l="de">Wähle deine Zonen –<br>wir rechnen mit.</span><span data-l="en">Pick your areas –<br>we'll do the maths.</span><span data-l="ru">Выберите зоны –<br>мы всё посчитаем.</span></h2>
+    <p class="lead"><span data-l="de">Preis und Dauer sofort sehen. Passt ein Paket, zeigen wir dir, wie viel du sparst.</span><span data-l="en">See price and time instantly. If a package fits, we'll show you how much you save.</span><span data-l="ru">Цена и время сразу. Если подходит пакет, покажем, сколько вы экономите.</span></p>
+    <div class="seg" role="tablist"><button class="on" data-mode="w"><span data-l="de">Für Frauen</span><span data-l="en">For women</span><span data-l="ru">Для женщин</span></button><button data-mode="m"><span data-l="de">Für Männer</span><span data-l="en">For men</span><span data-l="ru">Для мужчин</span></button></div>
     </div>
     <div class="planner">
       <div id="zones" class="rv"></div>
       <aside class="sum rv" aria-live="polite">
-        <h3><span data-l="de">Dein Termin</span><span data-l="en">Your appointment</span></h3>
+        <h3><span data-l="de">Dein Termin</span><span data-l="en">Your appointment</span><span data-l="ru">Ваш визит</span></h3>
         <ul id="sum-list"></ul>
-        <div class="empty" id="sum-empty"><span data-l="de">Wähle die Zonen, die du dir wünschst.</span><span data-l="en">Choose the areas you'd like.</span></div>
+        <div class="empty" id="sum-empty"><span data-l="de">Wähle die Zonen, die du dir wünschst.</span><span data-l="en">Choose the areas you'd like.</span><span data-l="ru">Выберите нужные зоны.</span></div>
         <div class="save" id="save"></div>
-        <div class="tot"><div class="t"><span id="sum-time">0 Min.</span></div><div class="p"><small data-l="de">ab</small><small data-l="en">from</small>CHF <span id="sum-price">0</span></div></div>
-        <a class="btn" href="https://www.treatwell.ch/ort/kn-a-beauty/" target="_blank" rel="noopener"><span data-l="de">Auf Treatwell buchen</span><span data-l="en">Book on Treatwell</span></a>
-        <div class="note"><span data-l="de">Richtpreise laut aktueller Preisliste.</span><span data-l="en">Guide prices from the current price list.</span></div>
+        <div class="tot"><div class="t"><span id="sum-time">0 Min.</span></div><div class="p"><small data-l="de">ab</small><small data-l="en">from</small><small data-l="ru">от</small>CHF <span id="sum-price">0</span></div></div>
+        <a class="btn" href="https://www.treatwell.ch/ort/kn-a-beauty/" target="_blank" rel="noopener"><span data-l="de">Auf Treatwell buchen</span><span data-l="en">Book on Treatwell</span><span data-l="ru">Записаться на Treatwell</span></a>
+        <div class="note"><span data-l="de">Richtpreise laut aktueller Preisliste.</span><span data-l="en">Guide prices from the current price list.</span><span data-l="ru">Ориентировочные цены по актуальному прайсу.</span></div>
       </aside>
     </div>
   </div>
@@ -427,13 +403,13 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
 <!-- BROWS & LASHES -->
 <section id="brauen">
   <div class="wrap">
-    <div class="rv"><span class="kicker"><span data-l="de">Brauen &amp; Wimpern</span><span data-l="en">Brows &amp; lashes</span></span>
-    <h2><span data-l="de">Brauen &amp; Wimpern<br>im Vorher-Nachher.</span><span data-l="en">Brows &amp; lashes,<br>before and after.</span></h2></div>
+    <div class="rv"><span class="kicker"><span data-l="de">Brauen &amp; Wimpern</span><span data-l="en">Brows &amp; lashes</span><span data-l="ru">Брови и ресницы</span></span>
+    <h2><span data-l="de">Brauen &amp; Wimpern<br>im Vorher-Nachher.</span><span data-l="en">Brows &amp; lashes,<br>before and after.</span><span data-l="ru">Брови и ресницы<br>до и после.</span></h2></div>
     <div class="bl">
       <ul class="svc rv" id="svc"></ul>
       <div class="bl-pic rv">
-        <div class="cmp" id="blcmp"><img class="before" alt=""><img class="after" alt=""><div class="bar"></div><div class="knob" tabindex="0" aria-label="Vorher/Nachher" data-ar="Vorher/Nachher|Before/after"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div><span class="lb l"><span data-l="de">Vorher</span><span data-l="en">Before</span></span><span class="lb r"><span data-l="de">Nachher</span><span data-l="en">After</span></span></div>
-        <div class="bl-cap"><span id="bl-name"></span><span><span data-l="de">Regler ziehen</span><span data-l="en">Drag the slider</span></span></div>
+        <div class="cmp" id="blcmp"><img class="before" alt=""><img class="after" alt=""><div class="bar"></div><div class="knob" tabindex="0" aria-label="Vorher/Nachher" data-ar="Vorher/Nachher|Before/after|До/после"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div><span class="lb l"><span data-l="de">Vorher</span><span data-l="en">Before</span><span data-l="ru">До</span></span><span class="lb r"><span data-l="de">Nachher</span><span data-l="en">After</span><span data-l="ru">После</span></span></div>
+        <div class="bl-cap"><span id="bl-name"></span><span><span data-l="de">Regler ziehen</span><span data-l="en">Drag the slider</span><span data-l="ru">Двигайте ползунок</span></span></div>
       </div>
     </div>
   </div>
@@ -442,17 +418,17 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
 <!-- RESULTS -->
 <section id="resultate">
   <div class="wrap">
-    <div class="rv"><span class="kicker"><span data-l="de">Ergebnisse</span><span data-l="en">Results</span></span>
-    <h2><span data-l="de">Vorher – nachher.<br>Aus ihrem Portfolio.</span><span data-l="en">Before – after.<br>From her portfolio.</span></h2></div>
+    <div class="rv"><span class="kicker"><span data-l="de">Ergebnisse</span><span data-l="en">Results</span><span data-l="ru">Результаты</span></span>
+    <h2><span data-l="de">Vorher – nachher.<br>Aus ihrem Portfolio.</span><span data-l="en">Before – after.<br>From her portfolio.</span><span data-l="ru">До – после.<br>Из её портфолио.</span></h2></div>
     <div class="car rv" data-car>
-      <button class="arrow prev" aria-label="zurück" data-ar="zurück|back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="arrow prev" aria-label="zurück" data-ar="zurück|back|назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="track">
-        <div class="slide"><div class="cmp" data-b="img/underarm-b.jpg" data-a="img/underarm-a.jpg"></div><p><b><span data-l="de">Achseln</span><span data-l="en">Underarms</span></b> · <span data-l="de">ab CHF 30</span><span data-l="en">from CHF 30</span></p></div>
-        <div class="slide"><div class="cmp" data-b="img/bikini-b.jpg" data-a="img/bikini-a.jpg"></div><p><b>Brazilian</b> · <span data-l="de">ab CHF 70</span><span data-l="en">from CHF 70</span></p></div>
-        <div class="slide"><div class="cmp single" data-one="img/belly.jpg"></div><p><b><span data-l="de">Bauchlinie</span><span data-l="en">Belly line</span></b> · <span data-l="de">ab CHF 20</span><span data-l="en">from CHF 20</span></p></div>
-        <div class="slide"><div class="cmp single" data-one="img/legs.jpg"></div><p><b><span data-l="de">Beine</span><span data-l="en">Legs</span></b> · <span data-l="de">ab CHF 40</span><span data-l="en">from CHF 40</span></p></div>
+        <div class="slide"><div class="cmp" data-b="img/underarm-b.jpg" data-a="img/underarm-a.jpg"></div><p><b><span data-l="de">Achseln</span><span data-l="en">Underarms</span><span data-l="ru">Подмышки</span></b> · <span data-l="de">ab CHF 30</span><span data-l="en">from CHF 30</span><span data-l="ru">от CHF 30</span></p></div>
+        <div class="slide"><div class="cmp" data-b="img/bikini-b.jpg" data-a="img/bikini-a.jpg"></div><p><b><span data-l="de">Brazilian</span><span data-l="en">Brazilian</span><span data-l="ru">Бразильская</span></b> · <span data-l="de">ab CHF 70</span><span data-l="en">from CHF 70</span><span data-l="ru">от CHF 70</span></p></div>
+        <div class="slide"><div class="cmp single" data-one="img/belly.jpg"></div><p><b><span data-l="de">Bauchlinie</span><span data-l="en">Belly line</span><span data-l="ru">Линия живота</span></b> · <span data-l="de">ab CHF 20</span><span data-l="en">from CHF 20</span><span data-l="ru">от CHF 20</span></p></div>
+        <div class="slide"><div class="cmp single" data-one="img/legs.jpg"></div><p><b><span data-l="de">Beine</span><span data-l="en">Legs</span><span data-l="ru">Ноги</span></b> · <span data-l="de">ab CHF 40</span><span data-l="en">from CHF 40</span><span data-l="ru">от CHF 40</span></p></div>
       </div>
-      <button class="arrow next" aria-label="weiter" data-ar="weiter|next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="arrow next" aria-label="weiter" data-ar="weiter|next|дальше"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="dots"></div>
     </div>
   </div>
@@ -463,9 +439,9 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
   <div class="wrap men">
     <div class="men-ph rv" data-zoom="img/arm-men.jpg"><img src="img/arm-men.jpg" alt="Arm-Waxing vorher und nachher" loading="lazy"></div>
     <div class="rv">
-      <span class="kicker"><span data-l="de">Für Männer</span><span data-l="en">For men</span></span>
-      <h2><span data-l="de">Auch für Männer.<br>Ohne Umwege.</span><span data-l="en">Men welcome.<br>No awkwardness.</span></h2>
-      <p class="lead"><span data-l="de">Rücken, Brust, Schultern oder das volle Programm – als Paket günstiger.</span><span data-l="en">Back, chest, shoulders or the full works – cheaper as a package.</span></p>
+      <span class="kicker"><span data-l="de">Für Männer</span><span data-l="en">For men</span><span data-l="ru">Для мужчин</span></span>
+      <h2><span data-l="de">Auch für Männer.<br>Ohne Umwege.</span><span data-l="en">Men welcome.<br>No awkwardness.</span><span data-l="ru">Мужчинам тоже.<br>Без неловкости.</span></h2>
+      <p class="lead"><span data-l="de">Rücken, Brust, Schultern oder das volle Programm – als Paket günstiger.</span><span data-l="en">Back, chest, shoulders or the full works – cheaper as a package.</span><span data-l="ru">Спина, грудь, плечи или всё сразу – пакетом дешевле.</span></p>
       <div class="mlist" id="mlist"></div>
       <blockquote class="quote">„Wie immer Top!! Sehr freundlich und vor allem professionell!! Kann ich nur empfehlen!! Auch für Männer.“<cite>Salvatore D. · Treatwell</cite></blockquote>
     </div>
@@ -477,12 +453,12 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
   <div class="wrap ek">
     <div class="ek-ph rv" data-zoom="img/ekaterina.jpg"><img src="img/ekaterina.jpg" alt="Ekaterina, Inhaberin von Kn'A Beauty" loading="lazy"></div>
     <div class="rv">
-      <span class="kicker"><span data-l="de">Die Inhaberin</span><span data-l="en">The owner</span></span>
-      <h2><span data-l="de">Ekaterina nimmt<br>sich Zeit.</span><span data-l="en">Ekaterina takes<br>her time.</span></h2>
-      <p class="lead"><span data-l="de">Sie erklärt dir jeden Schritt und arbeitet so präzise und sanft wie möglich. Viele nennen sie einfach Katya.</span><span data-l="en">She explains every step and works as precisely and gently as possible. Many simply call her Katya.</span></p>
+      <span class="kicker"><span data-l="de">Die Inhaberin</span><span data-l="en">The owner</span><span data-l="ru">Хозяйка салона</span></span>
+      <h2><span data-l="de">Ekaterina nimmt<br>sich Zeit.</span><span data-l="en">Ekaterina takes<br>her time.</span><span data-l="ru">Екатерина не торопится.</span></h2>
+      <p class="lead"><span data-l="de">Sie erklärt dir jeden Schritt und arbeitet so präzise und sanft wie möglich. Viele nennen sie einfach Katya.</span><span data-l="en">She explains every step and works as precisely and gently as possible. Many simply call her Katya.</span><span data-l="ru">Она объясняет каждый шаг и работает максимально точно и бережно. Многие зовут её просто Катя.</span></p>
       <ul>
-        <li><b><span data-l="de">Sprachen</span><span data-l="en">Languages</span></b>Deutsch · English · Русский</li>
-        <li><b><span data-l="de">Bezahlen</span><span data-l="en">Payment</span></b><span data-l="de">Bar oder Kreditkarte</span><span data-l="en">Cash or credit card</span></li>
+        <li><b><span data-l="de">Sprachen</span><span data-l="en">Languages</span><span data-l="ru">Языки</span></b><span data-l="de">Deutsch · Englisch · Russisch</span><span data-l="en">German · English · Russian</span><span data-l="ru">Немецкий · английский · русский</span></li>
+        <li><b><span data-l="de">Bezahlen</span><span data-l="en">Payment</span><span data-l="ru">Оплата</span></b><span data-l="de">Bar oder Kreditkarte</span><span data-l="en">Cash or credit card</span><span data-l="ru">Наличными или картой</span></li>
       </ul>
     </div>
   </div>
@@ -492,23 +468,23 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
 <section id="stimmen">
   <div class="wrap">
     <div class="rv-top rv">
-      <div><span class="kicker"><span data-l="de">Bewertungen</span><span data-l="en">Reviews</span></span>
-      <h2><span data-l="de">„Das Ergebnis ist fantastisch!“<br>Sagen nicht wir.</span><span data-l="en">“Katya is absolutely amazing.”<br>Their words, not ours.</span></h2></div>
-      <div class="score"><span class="n">5.0</span><div><span data-l="de">aus 154 verifizierten<br>Bewertungen auf Treatwell</span><span data-l="en">from 154 verified<br>reviews on Treatwell</span></div></div>
+      <div><span class="kicker"><span data-l="de">Bewertungen</span><span data-l="en">Reviews</span><span data-l="ru">Отзывы</span></span>
+      <h2><span data-l="de">„Das Ergebnis ist fantastisch!“<br>Sagen nicht wir.</span><span data-l="en">“Katya is absolutely amazing.”<br>Their words, not ours.</span><span data-l="ru">Средняя оценка 5.0.<br>Слово – клиентам.</span></h2></div>
+      <div class="score"><span class="n">5.0</span><div><span data-l="de">aus 154 verifizierten<br>Bewertungen auf Treatwell</span><span data-l="en">from 154 verified<br>reviews on Treatwell</span><span data-l="ru">из 154 проверенных<br>отзывов на Treatwell</span></div></div>
     </div>
     <div class="car rv" data-car>
-      <button class="arrow prev" aria-label="zurück" data-ar="zurück|back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="arrow prev" aria-label="zurück" data-ar="zurück|back|назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="track">
-        <article class="rev"><span class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><p>„Absolut die beste Haarentfernungsbehandlung, die ich je hatte! Ekaterina arbeitet unglaublich professionell, sorgfältig und mit höchstem Anspruch.“</p><div class="who"><b>Lex</b> · <span data-l="de">Arme &amp; Achseln</span><span data-l="en">Arms &amp; underarms</span></div></article>
-        <article class="rev"><span class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><p>“Let us be honest. Waxing is never pleasant nor something one looks forward to. But Katerina can minimize the pain by distracting and moving really quick with the process! And the result of the depilation is really really top.”</p><div class="who"><b><span data-l="de">Verifizierte Bewertung</span><span data-l="en">Verified review</span></b> · Waxing</div></article>
-        <article class="rev"><span class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><p>„Ich hätte nicht geglaubt, dass ich während der Enthaarung einschlafen könnte, als ob ich bei einer Massage wäre.“</p><div class="who"><b><span data-l="de">Verifizierte Bewertung</span><span data-l="en">Verified review</span></b> · Waxing</div></article>
-        <article class="rev"><span class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><p>„Ich war heute das erste Mal in diesem Salon und bin absolut begeistert!!! Ekaterina war sehr professionell, es wurde genau auf meine Wünsche eingegangen und das Ergebnis ist fantastisch!“</p><div class="who"><b><span data-l="de">Verifizierte Bewertung</span><span data-l="en">Verified review</span></b> · <span data-l="de">Ganzkörper</span><span data-l="en">Full body</span></div></article>
-        <article class="rev"><span class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><p>“The place is super clean, comfortable and Katya is absolutely amazing. Haven't had a waxing this precise in a long time.”</p><div class="who"><b>Anca</b> · <span data-l="de">Beine</span><span data-l="en">Legs</span></div></article>
-        <article class="rev"><span class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><p>„Bei ihr schmerzt es mich weniger als an anderen Orten, die ich schon ausprobiert habe. Für mich ein grosser Pluspunkt. 100% Weiterempfehlung!“</p><div class="who"><b>Michaela E.</b> · Brazilian</div></article>
-        <article class="rev"><span class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><p>“Katya is a warm-hearted person and I felt welcomed from the first moment. She works absolutely professional and explains every step. Thanks a lot for a painless treatment!”</p><div class="who"><b>Christiane</b> · <span data-l="de">Augenbrauen</span><span data-l="en">Brows</span></div></article>
-        <article class="rev"><span class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><p>„Die Behandlung war von Anfang bis Ende sehr effizient und freundlich. Ich kann die Behandlung nur weiterempfehlen und bin natürlich zu einer treuen Kundin geworden.“</p><div class="who"><b>Renata</b> · <span data-l="de">Wimpernlifting</span><span data-l="en">Lash lift</span></div></article>
+        <article class="rev"><span class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><p>„Absolut die beste Haarentfernungsbehandlung, die ich je hatte! Ekaterina arbeitet unglaublich professionell, sorgfältig und mit höchstem Anspruch.“</p><div class="who"><b>Lex</b> · <span data-l="de">Arme &amp; Achseln</span><span data-l="en">Arms &amp; underarms</span><span data-l="ru">Руки и подмышки</span></div></article>
+        <article class="rev"><span class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><p>“Let us be honest. Waxing is never pleasant nor something one looks forward to. But Katerina can minimize the pain by distracting and moving really quick with the process! And the result of the depilation is really really top.”</p><div class="who"><b><span data-l="de">Verifizierte Bewertung</span><span data-l="en">Verified review</span><span data-l="ru">Проверенный отзыв</span></b> · <span data-l="de">Waxing</span><span data-l="en">Waxing</span><span data-l="ru">Эпиляция</span></div></article>
+        <article class="rev"><span class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><p>„Ich hätte nicht geglaubt, dass ich während der Enthaarung einschlafen könnte, als ob ich bei einer Massage wäre.“</p><div class="who"><b><span data-l="de">Verifizierte Bewertung</span><span data-l="en">Verified review</span><span data-l="ru">Проверенный отзыв</span></b> · <span data-l="de">Waxing</span><span data-l="en">Waxing</span><span data-l="ru">Эпиляция</span></div></article>
+        <article class="rev"><span class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><p>„Ich war heute das erste Mal in diesem Salon und bin absolut begeistert!!! Ekaterina war sehr professionell, es wurde genau auf meine Wünsche eingegangen und das Ergebnis ist fantastisch!“</p><div class="who"><b><span data-l="de">Verifizierte Bewertung</span><span data-l="en">Verified review</span><span data-l="ru">Проверенный отзыв</span></b> · <span data-l="de">Ganzkörper</span><span data-l="en">Full body</span><span data-l="ru">Всё тело</span></div></article>
+        <article class="rev"><span class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><p>“The place is super clean, comfortable and Katya is absolutely amazing. Haven't had a waxing this precise in a long time.”</p><div class="who"><b>Anca</b> · <span data-l="de">Beine</span><span data-l="en">Legs</span><span data-l="ru">Ноги</span></div></article>
+        <article class="rev"><span class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><p>„Bei ihr schmerzt es mich weniger als an anderen Orten, die ich schon ausprobiert habe. Für mich ein grosser Pluspunkt. 100% Weiterempfehlung!“</p><div class="who"><b>Michaela E.</b> · <span data-l="de">Brazilian</span><span data-l="en">Brazilian</span><span data-l="ru">Бразильская</span></div></article>
+        <article class="rev"><span class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><p>“Katya is a warm-hearted person and I felt welcomed from the first moment. She works absolutely professional and explains every step. Thanks a lot for a painless treatment!”</p><div class="who"><b>Christiane</b> · <span data-l="de">Augenbrauen</span><span data-l="en">Brows</span><span data-l="ru">Брови</span></div></article>
+        <article class="rev"><span class="stars"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span><p>„Die Behandlung war von Anfang bis Ende sehr effizient und freundlich. Ich kann die Behandlung nur weiterempfehlen und bin natürlich zu einer treuen Kundin geworden.“</p><div class="who"><b>Renata</b> · <span data-l="de">Wimpernlifting</span><span data-l="en">Lash lift</span><span data-l="ru">Ламинирование ресниц</span></div></article>
       </div>
-      <button class="arrow next" aria-label="weiter" data-ar="weiter|next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="arrow next" aria-label="weiter" data-ar="weiter|next|дальше"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="dots"></div>
     </div>
   </div>
@@ -517,8 +493,8 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
 <!-- STUDIO -->
 <section id="studio">
   <div class="wrap">
-    <div class="rv"><span class="kicker"><span data-l="de">Das Studio</span><span data-l="en">The studio</span></span>
-    <h2><span data-l="de">Ruhig, warm, privat.</span><span data-l="en">Quiet, warm, private.</span></h2></div>
+    <div class="rv"><span class="kicker"><span data-l="de">Das Studio</span><span data-l="en">The studio</span><span data-l="ru">Студия</span></span>
+    <h2><span data-l="de">Ruhig, warm, privat.</span><span data-l="en">Quiet, warm, private.</span><span data-l="ru">Тихо, тепло, уединённо.</span></h2></div>
     <div class="gal rv">
       <button data-zoom="img/room-2.jpg"><img src="img/room-2.jpg" alt="Behandlungsraum" loading="lazy"></button>
       <button data-zoom="img/room-1.jpg"><img src="img/room-1.jpg" alt="Behandlungsliege am Fenster" loading="lazy"></button>
@@ -532,29 +508,29 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
 <!-- FIND US -->
 <section id="anfahrt">
   <div class="wrap">
-    <div class="rv"><span class="kicker"><span data-l="de">Anfahrt</span><span data-l="en">Getting here</span></span>
-    <h2><span data-l="de">So findest du uns<br>auf Anhieb.</span><span data-l="en">Find us first time,<br>every time.</span></h2>
-    <p class="lead"><span data-l="de">Das Studio liegt ruhig in einer Wohnsiedlung in Zürich, Kreis 12. Diese vier Bilder zeigen dir den Weg.</span><span data-l="en">The studio sits quietly in a residential area of Zurich, District 12. These four photos show you the way.</span></p></div>
+    <div class="rv"><span class="kicker"><span data-l="de">Anfahrt</span><span data-l="en">Getting here</span><span data-l="ru">Как добраться</span></span>
+    <h2><span data-l="de">So findest du uns<br>auf Anhieb.</span><span data-l="en">Find us first time,<br>every time.</span><span data-l="ru">Найдёте с первого раза.</span></h2>
+    <p class="lead"><span data-l="de">Das Studio liegt ruhig in einer Wohnsiedlung in Zürich, Kreis 12. Diese vier Bilder zeigen dir den Weg.</span><span data-l="en">The studio sits quietly in a residential area of Zurich, District 12. These four photos show you the way.</span><span data-l="ru">Студия находится в тихом жилом квартале Цюриха, район 12. Эти четыре фото покажут дорогу.</span></p></div>
     <div class="way">
-      <div class="step rv"><button data-zoom="img/way-parking.jpg"><img src="img/way-parking.jpg" alt="Besucherparkplätze" loading="lazy"></button><div><b><i>1</i><span data-l="de">Mit Bus &amp; Tram oder Auto</span><span data-l="en">By bus, tram or car</span></b><span data-l="de">Haltestelle Altried ist ganz nah. Mit dem Auto: Besucherparkplätze für Nr. 1 + 3.</span><span data-l="en">The Altried stop is just round the corner. By car: visitor parking for no. 1 + 3.</span></div></div>
-      <div class="step rv"><button data-zoom="img/way-path.jpg"><img src="img/way-path.jpg" alt="Weg entlang der Backsteinhäuser" loading="lazy"></button><div><b><i>2</i><span data-l="de">Den Weg entlang</span><span data-l="en">Follow the path</span></b><span data-l="de">Entlang der roten Backsteinhäuser.</span><span data-l="en">Along the red-brick houses.</span></div></div>
-      <div class="step rv"><button data-zoom="img/way-house.jpg"><img src="img/way-house.jpg" alt="Das Haus im Grünen" loading="lazy"></button><div><b><i>3</i><span data-l="de">Im Grünen</span><span data-l="en">Among the trees</span></b><span data-l="de">Das Studio liegt ruhig im Quartier.</span><span data-l="en">A quiet spot in the neighbourhood.</span></div></div>
-      <div class="step rv"><button data-zoom="img/way-door.jpg"><img src="img/way-door.jpg" alt="Eingang" loading="lazy"></button><div><b><i>4</i><span data-l="de">Da ist die Tür</span><span data-l="en">There's the door</span></b><span data-l="de">Die schwarze Tür mit den Glasfeldern.</span><span data-l="en">The black door with glass panels.</span></div></div>
+      <div class="step rv"><button data-zoom="img/way-parking.jpg"><img src="img/way-parking.jpg" alt="Besucherparkplätze" loading="lazy"></button><div><b><i>1</i><span data-l="de">Mit Bus &amp; Tram oder Auto</span><span data-l="en">By bus, tram or car</span><span data-l="ru">Автобусом, трамваем или на машине</span></b><span data-l="de">Haltestelle Altried ist ganz nah. Mit dem Auto: Besucherparkplätze für Nr. 1 + 3.</span><span data-l="en">The Altried stop is just round the corner. By car: visitor parking for no. 1 + 3.</span><span data-l="ru">Остановка Altried совсем рядом. На машине: гостевые парковки для домов № 1 и 3.</span></div></div>
+      <div class="step rv"><button data-zoom="img/way-path.jpg"><img src="img/way-path.jpg" alt="Weg entlang der Backsteinhäuser" loading="lazy"></button><div><b><i>2</i><span data-l="de">Den Weg entlang</span><span data-l="en">Follow the path</span><span data-l="ru">Вдоль дорожки</span></b><span data-l="de">Entlang der roten Backsteinhäuser.</span><span data-l="en">Along the red-brick houses.</span><span data-l="ru">Мимо домов из красного кирпича.</span></div></div>
+      <div class="step rv"><button data-zoom="img/way-house.jpg"><img src="img/way-house.jpg" alt="Das Haus im Grünen" loading="lazy"></button><div><b><i>3</i><span data-l="de">Im Grünen</span><span data-l="en">Among the trees</span><span data-l="ru">Среди деревьев</span></b><span data-l="de">Das Studio liegt ruhig im Quartier.</span><span data-l="en">A quiet spot in the neighbourhood.</span><span data-l="ru">Тихое место в квартале.</span></div></div>
+      <div class="step rv"><button data-zoom="img/way-door.jpg"><img src="img/way-door.jpg" alt="Eingang" loading="lazy"></button><div><b><i>4</i><span data-l="de">Da ist die Tür</span><span data-l="en">There's the door</span><span data-l="ru">Вот и дверь</span></b><span data-l="de">Die schwarze Tür mit den Glasfeldern.</span><span data-l="en">The black door with glass panels.</span><span data-l="ru">Чёрная дверь со стеклянными вставками.</span></div></div>
     </div>
     <div class="visit">
       <div class="box rv">
-        <h3><span data-l="de">Öffnungszeiten</span><span data-l="en">Opening hours</span></h3>
+        <h3><span data-l="de">Öffnungszeiten</span><span data-l="en">Opening hours</span><span data-l="ru">Часы работы</span></h3>
         <div class="days" id="days"></div>
         <div class="dayinfo"><span class="h" id="day-h"></span><span class="s" id="day-s"></span></div>
-        <div class="wknd"><span data-l="de"><b>Auch samstags und sonntags geöffnet</b> – 10:00 bis 19:30.</span><span data-l="en"><b>Open on Saturdays and Sundays too</b> – 10:00 to 19:30.</span></div>
+        <div class="wknd"><span data-l="de"><b>Auch samstags und sonntags geöffnet</b> – 10:00 bis 19:30.</span><span data-l="en"><b>Open on Saturdays and Sundays too</b> – 10:00 to 19:30.</span><span data-l="ru"><b>Открыто и по субботам, и по воскресеньям</b> – с 10:00 до 19:30.</span></div>
       </div>
       <div class="box addr rv">
         <h3>Kn’A Beauty</h3>
         <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Im Altried 1A<br>8051 Zürich</span></div>
-        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-l="de">Termine online – rund um die Uhr, mit Bestätigung.</span><span data-l="en">Book online – any time, with instant confirmation.</span></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-l="de">Termine online – rund um die Uhr, mit Bestätigung.</span><span data-l="en">Book online – any time, with instant confirmation.</span><span data-l="ru">Онлайн-запись – в любое время, с подтверждением сразу.</span></div>
         <div class="btns">
-          <a class="btn btn-p" href="https://www.treatwell.ch/ort/kn-a-beauty/" target="_blank" rel="noopener"><span data-l="de">Termin buchen</span><span data-l="en">Book now</span></a>
-          <a class="btn btn-g" href="https://www.google.com/maps/search/?api=1&amp;query=Im+Altried+1A,+8051+Z%C3%BCrich" target="_blank" rel="noopener"><span data-l="de">Route planen</span><span data-l="en">Get directions</span></a>
+          <a class="btn btn-p" href="https://www.treatwell.ch/ort/kn-a-beauty/" target="_blank" rel="noopener"><span data-l="de">Termin buchen</span><span data-l="en">Book now</span><span data-l="ru">Записаться</span></a>
+          <a class="btn btn-g" href="https://www.google.com/maps/search/?api=1&amp;query=Im+Altried+1A,+8051+Z%C3%BCrich" target="_blank" rel="noopener"><span data-l="de">Route planen</span><span data-l="en">Get directions</span><span data-l="ru">Построить маршрут</span></a>
         </div>
       </div>
     </div>
@@ -566,24 +542,25 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
 <footer>
   <div class="wrap">
     <div class="ft">
-      <div><div class="logo">Kn<span style="color:var(--plum)">’</span>A Beauty</div><p><span data-l="de">Waxing · Brauen · Wimpern · Zürich</span><span data-l="en">Waxing · Brows · Lashes · Zurich</span></p></div>
+      <div><div class="logo">Kn<span style="color:var(--plum)">’</span>A Beauty</div><p><span data-l="de">Waxing · Brauen · Wimpern · Zürich</span><span data-l="en">Waxing · Brows · Lashes · Zurich</span><span data-l="ru">Эпиляция · Брови · Ресницы · Цюрих</span></p></div>
       <p>Im Altried 1A, 8051 Zürich</p>
     </div>
-    <div class="ft mk"><span data-l="de">Website-Entwurf von Julia &amp; Robin Mirku</span><span data-l="en">Website draft by Julia &amp; Robin Mirku</span></div>
+    <div class="ft mk"><span data-l="de">Website-Entwurf von Julia &amp; Robin Mirku</span><span data-l="en">Website draft by Julia &amp; Robin Mirku</span><span data-l="ru">Черновик сайта от Julia &amp; Robin Mirku</span></div>
   </div>
 </footer>
 
-<div class="lbx" id="lbx"><button aria-label="schliessen" data-ar="schliessen|close">×</button><img alt=""></div>
+<div class="lbx" id="lbx"><button aria-label="schliessen" data-ar="schliessen|close|закрыть">×</button><img alt=""></div>
 
 <script>
 (function(){
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 let L='de';
-const T=(de,en)=>L==='de'?de:en;
+const RUD={"Gesicht": "Лицо", "Augenbrauen": "Брови", "Oberlippe": "Верхняя губа", "Kinn": "Подбородок", "Wangen": "Щёки", "Nase": "Нос", "Oberkörper": "Верх тела", "Achseln": "Подмышки", "Arme ganz": "Руки полностью", "Arme halb": "Руки до локтя", "Bauchlinie": "Линия живота", "Brustwarzen": "Ареолы", "Rücken ganz": "Спина полностью", "Rücken halb": "Половина спины", "Intimbereich": "Интимная зона", "Brazilian inkl. Pofalte": "Бразильская (вкл. межъягодичную зону)", "Bikinizone": "Линия бикини", "Po": "Ягодицы", "Pofalte": "Межъягодичная зона", "Beine & Füsse": "Ноги и стопы", "Beine komplett": "Ноги полностью", "Beine halb": "Ноги до колена", "Zehen": "Пальцы ног", "Danach": "После процедуры", "SPA-Ritual": "SPA-ритуал", "Brust": "Грудь", "Bauch": "Живот", "Schultern": "Плечи", "Intimbereich & Beine": "Интимная зона и ноги", "Brazilian": "Бразильская", "Kopf": "Голова", "Nacken": "Шея", "Ohren": "Уши", "Pakete": "Пакеты", "Geschlossen": "Закрыто", "Heute · ": "Сегодня · ", "ca. ": "около ", "Noch nichts gewählt": "Пока ничего не выбрано", "Vorher/Nachher": "До/после", "Vorher": "До", "Nachher": "После", "Wimpernlifting inkl. Färben": "Ламинирование ресниц с окрашиванием", "Wimpern & Brauen: Lifting, Färben, Korrektur": "Ресницы и брови: ламинирование, окрашивание, коррекция", "Augenbrauenlifting – alles inklusive": "Ламинирование бровей – всё включено", "Augenbrauenkorrektur inkl. Färben": "Коррекция бровей с окрашиванием", "Augenbrauen färben": "Окрашивание бровей", "Wimpern färben": "Окрашивание ресниц", "Augenbrauenkorrektur ohne Färben": "Коррекция бровей без окрашивания", "Augenbrauenlifting ohne Färben": "Ламинирование бровей без окрашивания", "Augenbrauen aufhellen": "Осветление бровей", "1 Std. 20 Min.": "1 ч 20 мин", "1 Std. 35 Min.": "1 ч 35 мин", "1 Std. 15 Min.": "1 ч 15 мин", "45 Min.": "45 мин", "35 Min.": "35 мин", "15 Min.": "15 мин", "40 Min.": "40 мин", "30 Min.": "30 мин", "Brazilian & SPA-Ritual": "Бразильская и SPA-ритуал"};
+const T=(de,en,ru)=>L==='de'?de:L==='en'?en:(ru!==undefined?ru:(RUD[de]!==undefined?RUD[de]:en));
 
 /* language */
-function setLang(l){L=l;$$('[data-ar]').forEach(e=>e.setAttribute('aria-label',e.dataset.ar.split('|')[l==='de'?0:1]));document.documentElement.dataset.lang=l;document.documentElement.lang=l;$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.set===l));renderAll();
-  try{const u=new URL(location);if(l==='en')u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}}
+function setLang(l){L=l;$$('[data-ar]').forEach(e=>e.setAttribute('aria-label',e.dataset.ar.split('|')[{de:0,en:1,ru:2}[l]]));document.documentElement.dataset.lang=l;document.documentElement.lang=l;$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.set===l));renderAll();
+  try{const u=new URL(location);if(l!=='de')u.searchParams.set('lang',l);else u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}}
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>{const y=scrollY;setLang(b.dataset.set);scrollTo(0,y)}));
 
 /* draft bar + header */
@@ -597,17 +574,17 @@ addEventListener('scroll',()=>{const y=scrollY;
 
 /* hours */
 const H=[null,['10:00','17:00'],null,null,null,['16:15','19:30'],['10:00','19:30'],['10:00','19:30']]; // index 1=Mon .. 7=Sun
-const DN={de:['','Mo','Di','Mi','Do','Fr','Sa','So'],en:['','Mon','Tue','Wed','Thu','Fri','Sat','Sun']};
-const DL={de:['','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'],en:['','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']};
+const DN={ru:['','Пн','Вт','Ср','Чт','Пт','Сб','Вс'],de:['','Mo','Di','Mi','Do','Fr','Sa','So'],en:['','Mon','Tue','Wed','Thu','Fri','Sat','Sun']};
+const DL={ru:['','понедельник','вторник','среда','четверг','пятница','суббота','воскресенье'],de:['','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'],en:['','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']};
 function zh(){const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>f.find(x=>x.type===t).value;
   return {d:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(g('weekday'))+1,m:+g('hour')*60+ +g('minute')}}
 const Z=zh();const today=Z.d;let selDay=today;
 const mins=t=>{const[x,y]=t.split(':');return +x*60+ +y};
 function nextOpen(){let d=today;for(let i=1;i<8;i++){d=d%7+1;if(H[d])return d}}
 function renderToday(){const h=H[today];const el=$('#today-line');const m=zh().m;
-  if(h&&m<mins(h[0]))el.innerHTML=T('Heute '+h[0]+'–'+h[1],'Today '+h[0]+'–'+h[1]);
-  else if(h&&m<mins(h[1]))el.innerHTML=T('<b>Jetzt geöffnet</b> · heute bis '+h[1],'<b>Open now</b> · today until '+h[1]);
-  else{const d=nextOpen();const tm=d===today%7+1;el.innerHTML=T((h?'Jetzt geschlossen':'Heute geschlossen')+' · '+(tm?'morgen':DL.de[d])+' ab '+H[d][0],(h?'Closed now':'Closed today')+' · '+(tm?'tomorrow':DL.en[d])+' from '+H[d][0])}}
+  if(h&&m<mins(h[0]))el.innerHTML=T('Heute '+h[0]+'–'+h[1],'Today '+h[0]+'–'+h[1],'Сегодня '+h[0]+'–'+h[1]);
+  else if(h&&m<mins(h[1]))el.innerHTML=T('<b>Jetzt geöffnet</b> · heute bis '+h[1],'<b>Open now</b> · today until '+h[1],'<b>Сейчас открыто</b> · сегодня до '+h[1]);
+  else{const d=nextOpen();const tm=d===today%7+1;el.innerHTML=T((h?'Jetzt geschlossen':'Heute geschlossen')+' · '+(tm?'morgen':DL.de[d])+' ab '+H[d][0],(h?'Closed now':'Closed today')+' · '+(tm?'tomorrow':DL.en[d])+' from '+H[d][0],(h?'Сейчас закрыто':'Сегодня закрыто')+' · '+(tm?'завтра':'в '+['','понедельник','вторник','среду','четверг','пятницу','субботу','воскресенье'][d])+' с '+H[d][0])}}
 function renderDays(){const box=$('#days');box.innerHTML='';
   for(let d=1;d<=7;d++){const b=document.createElement('button');b.textContent=DN[L][d];if(!H[d])b.classList.add('closed');if(d===selDay)b.classList.add('on');
     b.addEventListener('click',()=>{selDay=d;renderDays()});box.appendChild(b)}
@@ -633,7 +610,7 @@ const M=[
 const MP=[{n:'Hey Mr. Sexy vol.1',need:['mac','mbr','mlf'],p:200,t:95},{n:'Hey Mr. Sexy vol.2',need:['mac','mbr','mlh'],p:160,t:85},
  {n:'Hey Mr. Sexy vol.3',need:['mac','mbr','mrf'],p:180,t:95},{n:'Hey Mr. Sexy vol.4',need:['mb','mbu','mrf','maf'],p:225,t:170}];
 let mode='w';const sel={w:new Set(['ac','br','lf']),m:new Set()};
-const fmt=m=>{const h=Math.floor(m/60),r=m%60;return (h?h+(L==='de'?' Std. ':' h '):'')+(r?r+(L==='de'?' Min.':' min'):'')||'0 Min.'};
+const fmt=m=>{const h=Math.floor(m/60),r=m%60;return (h?h+({de:' Std. ',en:' h ',ru:' ч '}[L]):'')+(r?r+({de:' Min.',en:' min',ru:' мин'}[L]):'')||'0'};
 const pname=p=>Array.isArray(p.n)?T(p.n[0],p.n[1]):p.n;
 const tagsOf=z=>(z[5]||'').split(' ').filter(Boolean);
 function zoneList(){return (mode==='w'?W:M).flatMap(g=>g.z)}
@@ -662,11 +639,11 @@ function renderZones(){const box=$('#zones');box.innerHTML='';const data=mode===
 function renderSum(){const list=$('#sum-list');list.innerHTML='';let price=0,time=0;const s=sel[mode];const data=zoneList();const save=$('#save');save.classList.remove('show');save.innerHTML='';const rows=[],notes=[];
   const pk=bestPkgs(s);const inPk=new Set(pk.flatMap(x=>x.p.need));
   pk.forEach(x=>{rows.push([pname(x.p),x.p.p,x.p.need.map(k=>{const z=data.find(o=>o[0]===k);return T(z[1],z[2])}).join(' + ')]);price+=x.p.p;time+=x.p.t;
-    notes.push(T('Als Paket <b>'+pname(x.p)+'</b>: CHF '+x.p.p+' statt '+x.base+' – <b>du sparst CHF '+(x.base-x.p.p)+'</b>.','As the <b>'+pname(x.p)+'</b> package: CHF '+x.p.p+' instead of '+x.base+' – <b>you save CHF '+(x.base-x.p.p)+'</b>.'))});
+    notes.push(T('Als Paket <b>'+pname(x.p)+'</b>: CHF '+x.p.p+' statt '+x.base+' – <b>du sparst CHF '+(x.base-x.p.p)+'</b>.','As the <b>'+pname(x.p)+'</b> package: CHF '+x.p.p+' instead of '+x.base+' – <b>you save CHF '+(x.base-x.p.p)+'</b>.','Пакетом <b>'+pname(x.p)+'</b>: CHF '+x.p.p+' вместо '+x.base+' – <b>экономия CHF '+(x.base-x.p.p)+'</b>.'))});
   data.forEach(z=>{if(s.has(z[0])&&!inPk.has(z[0])){rows.push([T(z[1],z[2]),z[3]]);price+=z[3];time+=z[4]}});
   if(mode==='w'&&!pk.length){
-    if(s.has('br'))notes.push(T('Regelmässig? Mit dem <b>5er-Abo Brazilian</b> (CHF 300) zahlst du CHF 60 statt 70 pro Besuch.','Coming regularly? With the <b>5-visit Brazilian pass</b> (CHF 300) you pay CHF 60 instead of 70 per visit.'));
-    else if(s.has('ac'))notes.push(T('Regelmässig? Mit dem <b>5er-Abo Achseln</b> (CHF 100) zahlst du CHF 20 statt 30 pro Besuch.','Coming regularly? With the <b>5-visit underarm pass</b> (CHF 100) you pay CHF 20 instead of 30 per visit.'));}
+    if(s.has('br'))notes.push(T('Regelmässig? Mit dem <b>5er-Abo Brazilian</b> (CHF 300) zahlst du CHF 60 statt 70 pro Besuch.','Coming regularly? With the <b>5-visit Brazilian pass</b> (CHF 300) you pay CHF 60 instead of 70 per visit.','Ходите регулярно? С <b>абонементом на 5 бразильских</b> (CHF 300) – CHF 60 вместо 70 за визит.'));
+    else if(s.has('ac'))notes.push(T('Regelmässig? Mit dem <b>5er-Abo Achseln</b> (CHF 100) zahlst du CHF 20 statt 30 pro Besuch.','Coming regularly? With the <b>5-visit underarm pass</b> (CHF 100) you pay CHF 20 instead of 30 per visit.','Ходите регулярно? С <b>абонементом на 5 визитов (подмышки)</b> (CHF 100) – CHF 20 вместо 30 за визит.'));}
   if(notes.length){save.innerHTML=notes.join('<br>');save.classList.add('show')}
   rows.forEach(r=>{const li=document.createElement('li');li.innerHTML='<span>'+r[0]+(r[2]?'<small>'+r[2]+'</small>':'')+'</span><span>CHF '+r[1]+'</span>';list.appendChild(li)});
   $('#sum-empty').style.display=rows.length?'none':'';$('#sum-price').textContent=price;$('#sum-time').textContent=rows.length?T('ca. ','approx. ')+fmt(time):T('Noch nichts gewählt','Nothing chosen yet');}
@@ -677,12 +654,12 @@ function renderMen(){const box=$('#mlist');box.innerHTML='';const zl=M.flatMap(g
 
 /* brows & lashes */
 const S=[
- ['Wimpernlifting inkl. Färben','Lash lift incl. tint','1 Std. 20 Min.','1 h 20 min',70,100,'lash-lift',1],
- ['Wimpern & Brauen: Lifting, Färben, Korrektur','Lashes & brows: lift, tint, shape','1 Std. 35 Min.','1 h 35 min',140,220,'lash-curl',1],
- ['Augenbrauenlifting – alles inklusive','Brow lift – all inclusive','1 Std. 15 Min.','1 h 15 min',90,150,'brows-2',0],
+ ['Wimpernlifting inkl. Färben','Lash lift incl. tint','1 Std. 20 Min.','1 h 20 min',70,100,'lash-lift-al',1],
+ ['Wimpern & Brauen: Lifting, Färben, Korrektur','Lashes & brows: lift, tint, shape','1 Std. 35 Min.','1 h 35 min',140,220,'lash-curl-al',1],
+ ['Augenbrauenlifting – alles inklusive','Brow lift – all inclusive','1 Std. 15 Min.','1 h 15 min',90,150,'brows-2-al',0],
  ['Augenbrauenkorrektur inkl. Färben','Brow shaping incl. tint','45 Min.','45 min',60,0,'brows-1',0],
- ['Augenbrauen färben','Brow tint','35 Min.','35 min',20,0,'brows-3',0],
- ['Wimpern färben','Lash tint','15 Min.','15 min',20,0,'lash-2',0],
+ ['Augenbrauen färben','Brow tint','35 Min.','35 min',20,0,0,0],
+ ['Wimpern färben','Lash tint','15 Min.','15 min',20,0,'lash-2-al',0],
  ['Augenbrauenkorrektur ohne Färben','Brow shaping without tint','40 Min.','40 min',40,0,0,0],
  ['Augenbrauenlifting ohne Färben','Brow lift without tint','30 Min.','30 min',35,0,0,0],
  ['Augenbrauen aufhellen','Brow lightening','35 Min.','35 min',30,50,0,0]
@@ -690,12 +667,11 @@ const S=[
 let selS=0;
 const blc=$('#blcmp');
 function setPic(i){const s=S[i];if(!s[6])return;const b=blc.querySelector('.before'),a=blc.querySelector('.after');
-  b.src='img/'+s[6]+'-b.jpg';a.src='img/'+s[6]+'-a.jpg';blc.style.aspectRatio=s[7]?'394/660':'800/520';blc.style.maxWidth=s[7]?'340px':'';blc.style.setProperty('--x','50%');$('#bl-name').textContent=T(s[0],s[1]);}
+  b.src='img/'+s[6]+'-b.jpg';a.src='img/'+s[6]+'-a.jpg';a.onload=()=>{if(a.naturalWidth)blc.style.aspectRatio=a.naturalWidth+'/'+a.naturalHeight};blc.style.aspectRatio=s[7]?'368/620':'800/490';blc.style.maxWidth=s[7]?'340px':'';blc.style.setProperty('--x','50%');$('#bl-name').textContent=T(s[0],s[1]);}
 function renderSvc(){const ul=$('#svc');ul.innerHTML='';S.forEach((s,i)=>{const li=document.createElement('li');if(i===selS)li.classList.add('on');if(!s[6])li.classList.add('np');
   li.innerHTML='<span class="n">'+T(s[0],s[1])+'</span><span class="pr"><b>CHF '+s[4]+'</b>'+(s[5]?'<s>CHF '+s[5]+'</s>':'')+'</span><span class="d">'+T(s[2],s[3])+'</span>';
   const pick=()=>{if(!S[i][6])return;selS=i;$$('#svc li').forEach((x,k)=>x.classList.toggle('on',k===i));setPic(i)};
   li.addEventListener('click',pick);
-  if(matchMedia('(hover:hover)').matches)li.addEventListener('mouseenter',pick);
   ul.appendChild(li)});setPic(selS)}
 
 /* compare sliders */
@@ -735,22 +711,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const 
 $$('.rv').forEach(el=>io.observe(el));
 setTimeout(()=>$$('.rv').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight){el.classList.add('in');setTimeout(()=>el.classList.add('done'),750)}}),60);
 
-/* hero strip: pull it off */
-(function(){const st=$('#strip'),un=$('#under'),ag=$('#again');let sx=null,dx=0,moved=false;
-  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const rip=()=>{st.style.transform='';st.style.transition='';st.classList.remove('hint');st.classList.add('gone');setTimeout(()=>{if(st.classList.contains('gone'))st.style.visibility='hidden'},600);un.classList.remove('ripped');void un.offsetWidth;un.classList.add('ripped');ag.focus({preventScroll:true})};
-  st.addEventListener('pointerdown',e=>{sx=e.clientX;dx=0;moved=false;st.style.transition='none';st.classList.remove('hint')});
-  st.addEventListener('pointermove',e=>{if(sx===null)return;dx=Math.max(0,e.clientX-sx);if(dx>6&&!moved){moved=true;try{st.setPointerCapture(e.pointerId)}catch(_){}}
-    if(moved)st.style.transform='translateX('+dx*.85+'px) translateY('+(-dx*.12)+'px) rotate('+(-2+dx/30)+'deg)'});
-  const up=()=>{if(sx===null)return;sx=null;if(!moved)return;if(dx>50){rip()}else{st.style.transition='transform .35s cubic-bezier(.2,.7,.2,1)';st.style.transform=''}};
-  st.addEventListener('pointerup',up);st.addEventListener('pointercancel',()=>{sx=null;st.style.transition='transform .35s';st.style.transform=''});
-  st.addEventListener('click',()=>{if(!moved)rip();moved=false});
-  ag.addEventListener('click',()=>{st.style.visibility='';un.classList.remove('ripped');st.classList.remove('gone');st.style.transition=reduce?'none':'transform .5s cubic-bezier(.2,.7,.2,1),opacity .3s';st.focus({preventScroll:true})});
-})();
-
 function renderAll(){renderToday();renderDays();renderZones();renderSum();renderMen();renderSvc();relabel()}
 const qp=new URLSearchParams(location.search).get('lang');
-setLang(qp==='en'?'en':'de');
+setLang(qp==='en'||qp==='ru'?qp:'de');
 })();
 </script>
 </body>
