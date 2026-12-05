@@ -428,6 +428,34 @@ body{background-image:url(img/putz.webp);background-size:var(--kachel) var(--kac
 .ek-ph{padding:14px;background:#fff;box-shadow:var(--sh)}
 .ek-ph img{border-radius:calc(var(--r) - 8px)}
 .kicker::before{width:30px}
+
+/* v15: шапка-сцена как у Icon Nails (Higgsfield), палитра с картинки: слива + греж + латунь */
+:root{--brass:#B08D57;--greige:#8E8780;--greige-d:#5E5752}
+.hero{min-height:720px;display:flex;align-items:center;padding:72px 0 96px;background:none}
+.hero::before{content:none}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;display:block}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(246,242,239,.97) 0%,rgba(246,242,239,.93) 30%,rgba(246,242,239,.62) 46%,rgba(246,242,239,0) 62%),linear-gradient(to bottom,rgba(247,244,245,0) 78%,var(--plaster) 100%)}
+.hero-g{display:block;width:min(1200px,calc(100% - 64px))}
+.hero-g>.rv{max-width:720px}
+.hero .kicker{font:600 12.5px/1.4 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--greige-d);margin-bottom:22px;gap:14px}
+.hero .kicker::before{width:44px;height:1px;background:var(--brass)}
+.hero h1{font-size:clamp(40px,4.6vw,66px);line-height:1.04;letter-spacing:-.015em}
+.hero h1 em{color:var(--plum)}
+.hero .lead{max-width:30em}
+.hero .facts{border-top:1px solid rgba(176,141,87,.45)}
+.hero .badge{background:rgba(255,255,255,.78);backdrop-filter:blur(4px)}
+.hero-note{position:absolute;right:20px;bottom:14px;margin:0;font-size:11.5px;color:rgba(43,34,41,.55);letter-spacing:.02em}
+.kicker::before{background:var(--brass)}
+@media (max-width:900px){
+ .hero{display:block;min-height:0;padding:0 0 36px}
+ .hero-bg{position:relative;inset:auto;height:min(62vw,380px);-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent);mask-image:linear-gradient(to bottom,#000 62%,transparent)}
+ .hero-bg img{object-position:50% 60%}
+ .hero::after{content:none}
+ .hero-g{width:calc(100% - 32px);margin:-28px auto 0;position:relative}
+ .hero .kicker{letter-spacing:.22em;font-size:11.5px}
+ .hero-note{position:absolute;top:12px;right:12px;bottom:auto;background:rgba(247,244,245,.82);padding:3px 8px;border-radius:8px;font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -456,6 +484,7 @@ body{background-image:url(img/putz.webp);background-size:var(--kachel) var(--kac
 
 <!-- HERO -->
 <section class="hero">
+  <picture class="hero-bg"><source media="(max-width:900px)" srcset="img/hero-scene-m.webp"><img src="img/hero-scene.webp" alt="" width="2400" height="1340" fetchpriority="high"></picture>
   <div class="wrap hero-g">
     <div class="rv">
       <span class="kicker"><span data-l="de">Waxing Studio · Zürich Kreis 12</span><span data-l="en">Waxing studio · Zurich, District 12</span><span data-l="ru">Студия эпиляции · Цюрих, район 12</span></span>
@@ -476,11 +505,8 @@ body{background-image:url(img/putz.webp);background-size:var(--kachel) var(--kac
         <div class="open-now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="today-line"></span></div>
       </div>
     </div>
-    <div class="hero-ph rv">
-      <img src="img/window-station.jpg" alt="Wachsstation am Fenster" data-alt="Wachsstation am Fenster|Waxing station by the window|Рабочее место у окна" fetchpriority="high">
-      <div class="tag"><b><span data-l="de">Polymerwachs – auch bei Allergien</span><span data-l="en">Polymer wax – even with allergies</span><span data-l="ru">Полимерный воск – даже при аллергии</span></b><span data-l="de">Modern, gemütlich, sauber.</span><span data-l="en">Modern, cosy, spotless.</span><span data-l="ru">Современно, уютно, чисто.</span></div>
-    </div>
   </div>
+  <p class="hero-note"><span data-l="de">Stimmungsbild, mit KI erstellt</span><span data-l="en">Mood image, created with AI</span><span data-l="ru">Атмосферное фото, создано ИИ</span></p>
 </section>
 
 <!-- WHY -->
