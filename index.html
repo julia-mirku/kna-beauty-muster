@@ -73,9 +73,10 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;borde
 @media (max-width:374px){.hdr .btn{padding:9px 11px;font-size:13px}.logo{font-size:19px}}
 
 /* hero */
-.hero{padding:44px 0 60px}
-.hero-g{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(42px,5vw,72px);line-height:1.02}
+.hero{padding:44px 0 60px;overflow-x:clip}
+.hero-g{display:grid;grid-template-columns:1.14fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,4.4vw,64px);line-height:1.04}
+@media (min-width:901px){.hero h1 .under{white-space:nowrap}}
 .hero h1 em{font-style:normal;color:var(--plum)}
 .rating{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:26px}
 .stars{display:inline-flex;gap:2px;color:var(--plum)}
@@ -98,17 +99,41 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;borde
 @media (max-width:560px){.facts{grid-template-columns:1fr}}
 
 /* why */
-.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
-.why{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,border-color .3s}
-.why .ph{aspect-ratio:16/10;overflow:hidden}
-.why .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.why .bd{padding:24px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
-.why p{margin:0;color:var(--muted)}
-.why .px{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);font-size:15px}
-.why .px b{font-size:19px;color:var(--plum)}
-@media (hover:hover){.done.why:hover{transform:translateY(-4px);box-shadow:0 22px 40px -24px rgba(42,34,31,.45);border-color:var(--blush-2)}.done.why:hover .ph img{transform:scale(1.05)}}
-@media (max-width:900px){.cards3{grid-template-columns:1fr}.why{display:grid;grid-template-columns:42% 1fr}.why .ph{aspect-ratio:auto;height:100%}}
-@media (max-width:560px){.why{display:flex}.why .ph{aspect-ratio:16/10}}
+/* wax strips – the one idea */
+:root{--linen:#F6EFE3;--linen-d:#EADFCC;--weave:repeating-linear-gradient(90deg,rgba(120,92,64,.07) 0 1px,transparent 1px 4px),repeating-linear-gradient(0deg,rgba(120,92,64,.06) 0 1px,transparent 1px 5px)}
+.strips{display:grid;gap:26px;margin-top:46px}
+.wstrip{position:relative;display:grid;grid-template-columns:1fr auto;gap:12px 40px;align-items:center;padding:30px 92px 30px 36px;background:var(--weave),var(--linen);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(170,128,70,.16),0 16px 30px -22px rgba(42,34,31,.55)}
+.wstrip.rv.in{transform:rotate(var(--rot,0deg))}
+.wstrip:nth-child(1){--rot:-.7deg}.wstrip:nth-child(2){--rot:.5deg}.wstrip:nth-child(3){--rot:-.35deg}
+.wstrip h3{font-size:28px;line-height:1.15}
+.wstrip p{margin:8px 0 0;color:var(--muted);max-width:620px}
+.wstrip .px{text-align:right;white-space:nowrap;font-size:14px;color:var(--muted)}
+.wstrip .px b{display:block;font:400 32px/1.1 var(--serif);color:var(--plum)}
+.wstrip .end{position:absolute;top:0;right:0;bottom:0;width:58px;background:var(--weave),var(--linen-d);border-left:1.5px dashed rgba(110,60,92,.28);border-radius:0 10px 10px 0;transform-origin:left center;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;display:grid;place-items:center;color:var(--plum)}
+.wstrip .end svg{width:20px;height:20px}
+.wstrip.done{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+@media (hover:hover){.wstrip.done:hover{transform:rotate(0deg) translateY(-3px);box-shadow:inset 0 0 0 1px rgba(170,128,70,.22),0 24px 40px -24px rgba(42,34,31,.6)}.wstrip.done:hover .end{transform:perspective(500px) rotateY(-38deg);box-shadow:-10px 0 18px -10px rgba(42,34,31,.35)}}
+@media (max-width:700px){.wstrip{grid-template-columns:1fr;padding:24px 66px 24px 22px}.wstrip .px{text-align:left}.wstrip .px b{display:inline;font-size:26px;margin-left:6px}.wstrip .end{width:44px}.wstrip h3{font-size:23px}}
+
+/* hero strip */
+.hero h1 .under{position:relative;display:inline-block}
+.hero h1 .under em{border-radius:12px;transition:background-color 1.8s ease}
+.hero h1 .under.ripped em{animation:blush 2.2s ease-out}
+@keyframes blush{0%{background-color:rgba(232,201,215,.95)}100%{background-color:rgba(232,201,215,0)}}
+.strip{position:absolute;inset:-6px -40px -14px -12px;z-index:2;display:flex;align-items:center;font:inherit;border:0;padding:0 64px 0 22px;margin:0;background:var(--weave),var(--linen);border-radius:9px;box-shadow:inset 0 0 0 1px rgba(170,128,70,.2),0 14px 26px -16px rgba(42,34,31,.55);transform:rotate(-2deg);transform-origin:left center;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;color:var(--muted);text-align:left}
+.strip .print{font:italic 500 clamp(13px,1.25vw,17px)/1.3 var(--sans);color:#8C7B6F}
+.strip .tab{position:absolute;top:0;right:0;bottom:0;width:56px;background:var(--weave),var(--linen-d);border-left:1.5px dashed rgba(110,60,92,.3);border-radius:0 9px 9px 0;display:grid;place-items:center;color:var(--plum);transform-origin:left center;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.strip .tab svg{width:22px;height:22px}
+.strip .tab small{position:absolute;bottom:-26px;right:2px;font:700 13px var(--sans);color:var(--plum);white-space:nowrap;transform:rotate(2deg)}
+.strip.hint .tab{animation:nudge 1.4s ease-in-out .9s 1}
+@keyframes nudge{0%,100%{transform:none}35%{transform:perspective(400px) rotateY(-40deg)}60%{transform:perspective(400px) rotateY(-14deg)}}
+@media (hover:hover){.strip:hover .tab{transform:perspective(400px) rotateY(-36deg)}}
+.strip.gone{transition:transform .5s cubic-bezier(.55,0,.8,.3),opacity .45s ease .05s;transform:translate(130%,-55%) rotate(16deg);opacity:0;pointer-events:none}
+.again{display:inline-flex;align-items:center;gap:6px;margin-left:14px;vertical-align:middle;font:600 14px var(--sans);color:var(--muted);background:none;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s .5s,background .2s,color .2s,border-color .2s}
+.again svg{width:14px;height:14px}
+.under.ripped + .again{opacity:1;pointer-events:auto}
+@media (hover:hover){.again:hover{background:var(--blush);color:var(--plum-d);border-color:var(--plum)}}
+@media (max-width:560px){.strip{inset:-5px -6px -7px -6px;padding:0 50px 0 12px}.strip .tab{width:44px}.again{display:flex;margin:12px 0 0;width:max-content}}
 
 /* planner */
 .planner{display:grid;grid-template-columns:1.35fr .9fr;gap:30px;margin-top:40px;align-items:start}
@@ -174,10 +199,10 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;borde
 .cmp{position:relative;overflow:hidden;border-radius:var(--r);background:#ddd;user-select:none;-webkit-user-select:none;cursor:ew-resize;margin-inline:auto}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .cmp .after{clip-path:inset(0 0 0 var(--x,50%))}
-.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px)}
-.cmp .knob{position:absolute;top:50%;left:var(--x,50%);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);touch-action:none;cursor:grab;transition:box-shadow .2s,transform .2s}
-.cmp .knob svg{width:22px;height:22px;color:var(--plum)}
-@media (hover:hover){.cmp .knob:hover{box-shadow:0 0 0 8px rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.25);transform:scale(1.06)}}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;background:var(--linen);transform:translateX(-2px);box-shadow:0 0 8px rgba(0,0,0,.18)}
+.cmp .knob{position:absolute;top:50%;left:var(--x,50%);width:34px;height:76px;margin:-38px 0 0 -17px;border-radius:8px;background:var(--weave),var(--linen);border:1.5px dashed rgba(110,60,92,.3);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);touch-action:none;cursor:grab;transition:box-shadow .2s,transform .2s}
+.cmp .knob svg{width:20px;height:20px;color:var(--plum)}
+@media (hover:hover){.cmp .knob:hover{box-shadow:0 0 0 7px rgba(246,239,227,.45),0 6px 18px rgba(0,0,0,.25);transform:scale(1.06)}}
 .cmp .lb{position:absolute;top:14px;font:700 12.5px var(--sans);padding:6px 10px;border-radius:999px;background:rgba(42,34,31,.72);color:#fff;pointer-events:none}
 .cmp .lb.l{left:14px}.cmp .lb.r{right:14px;background:rgba(110,60,92,.85)}
 .cmp.single{cursor:zoom-in}
@@ -327,7 +352,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
 <section class="hero">
   <div class="wrap hero-g">
     <div class="rv">
-      <h1><span data-l="de">Seidig glatt.<br><em>Bis zu vier Wochen.</em></span><span data-l="en">Silky smooth.<br><em>For up to four weeks.</em></span></h1>
+      <h1><span data-l="de">Seidig glatt.</span><span data-l="en">Silky smooth.</span><br><span class="under" id="under"><em><span data-l="de">Bis zu vier Wochen.</span><span data-l="en">Up to four weeks.</span></em><button class="strip hint" id="strip" type="button" aria-label="Wachsstreifen abziehen"><span class="print"><span data-l="de">Polymerwachs · hautschonend · auch bei Allergien</span><span data-l="en">Polymer wax · kind to skin · fine for allergies</span></span><span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg><small><span data-l="de">ziehen</span><span data-l="en">pull</span></small></span></button></span><button class="again" id="again" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-l="de">nochmal</span><span data-l="en">again</span></button></h1>
       <p class="lead"><span data-l="de">Waxing mit <b>hautschonendem Polymerwachs</b> – ideal auch bei Allergien. Dazu Brauen- und Wimpernlifting mit einem Curl, der hält.</span><span data-l="en">Waxing with <b>skin-friendly polymer wax</b> – ideal even if you have allergies. Plus brow and lash lifts with a curl that holds.</span></p>
       <div class="rating">
         <span class="stars" aria-label="5 Sterne"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.4l6.6-.8z"/></svg></span>
@@ -356,25 +381,16 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
   <div class="wrap">
     <div class="rv"><span class="kicker"><span data-l="de">Was hier anders ist</span><span data-l="en">What's different here</span></span>
     <h2><span data-l="de">Sanft zur Haut.<br>Gründlich am Haar.</span><span data-l="en">Gentle on skin.<br>Thorough on hair.</span></h2></div>
-    <div class="cards3">
-      <article class="why rv">
-        <div class="ph"><img src="img/window-station.jpg" alt="Wachs-Station am Fenster" loading="lazy"></div>
-        <div class="bd"><h3><span data-l="de">Polymerwachs</span><span data-l="en">Polymer wax</span></h3>
-        <p><span data-l="de">Hautschonend und ideal auch für Allergikerinnen und Allergiker. Für Gesicht und Körper – für Frauen und Männer.</span><span data-l="en">Kind to the skin and ideal for people with allergies. For face and body – for women and men.</span></p>
-        <div class="px"><span data-l="de">Achseln</span><span data-l="en">Underarms</span><span><span data-l="de">ab</span><span data-l="en">from</span> <b>CHF 30</b></span></div></div>
-      </article>
-      <article class="why rv">
-        <div class="ph"><img src="img/room-3.jpg" alt="Behandlungsliege" loading="lazy"></div>
-        <div class="bd"><h3><span data-l="de">SPA-Ritual gegen eingewachsene Haare</span><span data-l="en">Spa ritual against ingrown hairs</span></h3>
-        <p><span data-l="de">Enzympeeling und Beruhigungsmaske nach dem Waxing – damit die Haut glatt und ruhig bleibt.</span><span data-l="en">An enzyme peel and soothing mask after waxing – so your skin stays smooth and calm.</span></p>
-        <div class="px"><span data-l="de">Brazilian + Ritual</span><span data-l="en">Brazilian + ritual</span><span><span data-l="de">ab</span><span data-l="en">from</span> <b>CHF 100</b></span></div></div>
-      </article>
-      <article class="why rv">
-        <div class="ph"><img src="img/room-4.jpg" alt="Liege am Fenster" loading="lazy"></div>
-        <div class="bd"><h3><span data-l="de">Lash Lifting mit starkem Curl</span><span data-l="en">Lash lift with a strong curl</span></h3>
-        <p><span data-l="de">Ein lang anhaltender Schwung – auch bei sehr geraden oder schweren Wimpern. Inklusive Färben.</span><span data-l="en">A long-lasting lift – even on very straight or heavy lashes. Tint included.</span></p>
-        <div class="px"><span><span data-l="de">1 Std. 20 Min.</span><span data-l="en">1 h 20 min</span></span><span><b>CHF 70</b></span></div></div>
-      </article>
+    <div class="strips">
+      <article class="wstrip rv"><div><h3><span data-l="de">Polymerwachs</span><span data-l="en">Polymer wax</span></h3>
+        <p><span data-l="de">Hautschonend und ideal auch für Allergikerinnen und Allergiker. Für Gesicht und Körper – für Frauen und Männer.</span><span data-l="en">Kind to the skin and ideal for people with allergies. For face and body – for women and men.</span></p></div>
+        <div class="px"><span data-l="de">Achseln ab</span><span data-l="en">Underarms from</span> <b>CHF 30</b></div><span class="end" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></span></article>
+      <article class="wstrip rv"><div><h3><span data-l="de">SPA-Ritual gegen eingewachsene Haare</span><span data-l="en">Spa ritual against ingrown hairs</span></h3>
+        <p><span data-l="de">Enzympeeling und Beruhigungsmaske nach dem Waxing – damit die Haut glatt und ruhig bleibt.</span><span data-l="en">An enzyme peel and soothing mask after waxing – so your skin stays smooth and calm.</span></p></div>
+        <div class="px"><span data-l="de">Brazilian + Ritual ab</span><span data-l="en">Brazilian + ritual from</span> <b>CHF 100</b></div><span class="end" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></span></article>
+      <article class="wstrip rv"><div><h3><span data-l="de">Lash Lifting mit starkem Curl</span><span data-l="en">Lash lift with a strong curl</span></h3>
+        <p><span data-l="de">Ein lang anhaltender Schwung – auch bei sehr geraden oder schweren Wimpern. Inklusive Färben.</span><span data-l="en">A long-lasting lift – even on very straight or heavy lashes. Tint included.</span></p></div>
+        <div class="px"><span data-l="de">1 Std. 20 Min.</span><span data-l="en">1 h 20 min</span> <b>CHF 70</b></div><span class="end" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></span></article>
     </div>
   </div>
 </section>
@@ -691,6 +707,19 @@ $$('[data-zoom]').forEach(b=>b.addEventListener('click',()=>zoom(b.dataset.zoom)
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');setTimeout(()=>t.classList.add('done'),750);io.unobserve(t)}}),{rootMargin:'0px 0px -6% 0px'});
 $$('.rv').forEach(el=>io.observe(el));
 setTimeout(()=>$$('.rv').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight){el.classList.add('in');setTimeout(()=>el.classList.add('done'),750)}}),60);
+
+/* hero strip: pull it off */
+(function(){const st=$('#strip'),un=$('#under'),ag=$('#again');let sx=null,dx=0,moved=false;
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const rip=()=>{st.style.transform='';st.style.transition='';st.classList.remove('hint');st.classList.add('gone');setTimeout(()=>{if(st.classList.contains('gone'))st.style.visibility='hidden'},600);un.classList.remove('ripped');void un.offsetWidth;un.classList.add('ripped');ag.focus({preventScroll:true})};
+  st.addEventListener('pointerdown',e=>{sx=e.clientX;dx=0;moved=false;st.style.transition='none';st.classList.remove('hint')});
+  st.addEventListener('pointermove',e=>{if(sx===null)return;dx=Math.max(0,e.clientX-sx);if(dx>6&&!moved){moved=true;try{st.setPointerCapture(e.pointerId)}catch(_){}}
+    if(moved)st.style.transform='translateX('+dx*.85+'px) translateY('+(-dx*.12)+'px) rotate('+(-2+dx/30)+'deg)'});
+  const up=()=>{if(sx===null)return;sx=null;if(!moved)return;if(dx>50){rip()}else{st.style.transition='transform .35s cubic-bezier(.2,.7,.2,1)';st.style.transform=''}};
+  st.addEventListener('pointerup',up);st.addEventListener('pointercancel',()=>{sx=null;st.style.transition='transform .35s';st.style.transform=''});
+  st.addEventListener('click',()=>{if(!moved)rip();moved=false});
+  ag.addEventListener('click',()=>{st.style.visibility='';un.classList.remove('ripped');st.classList.remove('gone');st.style.transition=reduce?'none':'transform .5s cubic-bezier(.2,.7,.2,1),opacity .3s';st.focus({preventScroll:true})});
+})();
 
 function renderAll(){renderToday();renderDays();renderZones();renderSum();renderMen();renderSvc();relabel()}
 const qp=new URLSearchParams(location.search).get('lang');
