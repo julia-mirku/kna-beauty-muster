@@ -182,6 +182,8 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;borde
 .cmp .lb{position:absolute;top:14px;font:700 14px var(--sans);padding:6px 10px;border-radius:999px;background:rgba(43,34,41,.6);color:#fff;pointer-events:none}
 .cmp .lb.l{left:14px}.cmp .lb.r{right:14px;background:rgba(110,60,92,.85)}
 .cmp.single{cursor:zoom-in}
+#blcmp.one{cursor:default}#blcmp.one .after{clip-path:none}#blcmp.one .bar,#blcmp.one .knob,#blcmp.one .lb,.bl-cap.one .bl-hint{display:none}#blcmp.one.tb .lb{display:block}#blcmp.one.tb .lb.r{top:auto;bottom:14px;left:14px;right:auto}
+.ki-note{display:none;position:absolute;top:12px;right:12px;background:rgba(247,244,245,.82);padding:3px 8px;border-radius:8px;font-size:11px;color:rgba(43,34,41,.7);letter-spacing:.02em;pointer-events:none}#blcmp.ki .ki-note{display:block}
 
 /* results carousel */
 .car{position:relative;margin-top:40px}
@@ -568,8 +570,8 @@ header.hide{transform:none}
     <div class="bl">
       <ul class="svc rv" id="svc"></ul>
       <div class="bl-pic rv">
-        <div class="cmp" id="blcmp"><img class="before" alt=""><img class="after" alt=""><div class="bar"></div><div class="knob" tabindex="0" aria-label="Vorher/Nachher" data-ar="Vorher/Nachher|Before/after|До/после"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div><span class="lb l"><span data-l="de">Vorher</span><span data-l="en">Before</span><span data-l="ru">До</span></span><span class="lb r"><span data-l="de">Nachher</span><span data-l="en">After</span><span data-l="ru">После</span></span></div>
-        <div class="bl-cap"><span id="bl-name"></span><span><span data-l="de">Regler ziehen</span><span data-l="en">Drag the slider</span><span data-l="ru">· двигайте ползунок</span></span></div>
+        <div class="cmp" id="blcmp"><img class="before" alt=""><img class="after" alt=""><div class="bar"></div><div class="knob" tabindex="0" aria-label="Vorher/Nachher" data-ar="Vorher/Nachher|Before/after|До/после"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div><span class="lb l"><span data-l="de">Vorher</span><span data-l="en">Before</span><span data-l="ru">До</span></span><span class="lb r"><span data-l="de">Nachher</span><span data-l="en">After</span><span data-l="ru">После</span></span><span class="ki-note"><span data-l="de">Stimmungsbild, mit KI erstellt</span><span data-l="en">Mood image, created with AI</span><span data-l="ru">Атмосферное фото, создано ИИ</span></span></div>
+        <div class="bl-cap"><span id="bl-name"></span><span class="bl-hint"><span data-l="de">Regler ziehen</span><span data-l="en">Drag the slider</span><span data-l="ru">· двигайте ползунок</span></span></div>
       </div>
     </div>
   </div>
@@ -658,8 +660,8 @@ header.hide{transform:none}
     <div class="gal rv">
       <button data-zoom="img/room-1.jpg"><img src="img/room-1.jpg" alt="Behandlungsliege am Fenster" data-alt="Behandlungsliege am Fenster|Treatment bed by the window|Кушетка у окна" loading="lazy"></button>
       <button data-zoom="img/lounge.jpg"><img src="img/lounge.jpg" alt="Empfang mit Samtsofa" data-alt="Empfang mit Samtsofa|Reception with velvet sofa|Ресепшен с бархатным диваном" loading="lazy"></button>
-      <button data-zoom="img/room-4.jpg"><img src="img/room-4.jpg" alt="Behandlungsraum" data-alt="Behandlungsraum|Treatment room|Кабинет" loading="lazy"></button>
-      <button data-zoom="img/room-3.jpg"><img src="img/room-3.jpg" alt="Behandlungsraum mit Fenster" data-alt="Behandlungsraum mit Fenster|Treatment room with window|Кабинет с окном" loading="lazy"></button>
+      <button data-zoom="img/wax-station.jpg"><img src="img/wax-station.jpg" alt="Waxing-Station" data-alt="Waxing-Station|Waxing station|Место для восковой эпиляции" loading="lazy"></button>
+      <button data-zoom="img/art.jpg"><img src="img/art.jpg" alt="Bild im Studio" data-alt="Bild im Studio|Artwork in the studio|Картина в студии" loading="lazy"></button>
     </div>
   </div>
 </section>
@@ -848,16 +850,15 @@ const S=[
  ['Wimpern & Brauen: Lifting, Färben, Korrektur','Lashes & brows: lift, tint, shape','1 Std. 35 Min.','1 h 35 min',140,220,'lash-curl-al',1],
  ['Wimpernlifting inkl. Färben','Lash lift incl. tint','1 Std. 20 Min.','1 h 20 min',70,100,'lash-lift-al',1],
  ['Augenbrauenkorrektur inkl. Färben','Brow shaping incl. tint','45 Min.','45 min',60,0,'brows-1',0],
- ['Augenbrauen färben','Brow tint','35 Min.','35 min',20,0,'brows-1',0,3],
+ ['Augenbrauen färben','Brow tint','35 Min.','35 min',20,0,'face.jpg',1,'p'],
  ['Wimpern färben','Lash tint','15 Min.','15 min',20,0,'lash-2-al',0],
- ['Augenbrauenkorrektur ohne Färben','Brow shaping without tint','40 Min.','40 min',40,0,'brows-1',0,3],
- ['Augenbrauenlifting ohne Färben','Brow lift without tint','30 Min.','30 min',35,0,'brows-2-al',0,0],
- ['Augenbrauen aufhellen','Brow lightening','35 Min.','35 min',30,50,'brows-1',0,3]
+ ['Augenbrauenkorrektur ohne Färben','Brow shaping without tint','40 Min.','40 min',40,0,'men-brows',1,'p'],
+ ['Augenbrauenlifting ohne Färben','Brow lift without tint','30 Min.','30 min',35,0,'brows-3.jpg',1,'p','tb'],
+ ['Augenbrauen aufhellen','Brow lightening','35 Min.','35 min',30,50,'brow-light-ki.jpg',0,'ai']
 ];
 let selS=0;
 const blc=$('#blcmp');
-function setPic(i){const s=S[i];if(!s[6])return;const b=blc.querySelector('.before'),a=blc.querySelector('.after');
-  b.src='img/'+s[6]+'-b.jpg';a.src='img/'+s[6]+'-a.jpg';a.onload=()=>{if(a.naturalWidth)blc.style.aspectRatio=a.naturalWidth+'/'+a.naturalHeight};blc.style.aspectRatio=s[7]?'368/620':'800/490';blc.style.maxWidth=s[7]?'340px':'';$('.bl-cap').style.maxWidth=s[7]?'340px':'';blc.style.setProperty('--x','50%');$('#bl-name').textContent=s[8]!==undefined?T('Beispiel: ','Example: ','Пример: ')+T(S[s[8]][0],S[s[8]][1]):T(s[0],s[1]);}
+function setPic(i){const s=S[i];if(!s[6])return;const b=blc.querySelector('.before'),a=blc.querySelector('.after');const one=s[6].includes('.');blc.classList.toggle('one',one);blc.classList.toggle('tb',s[9]==='tb');blc.classList.toggle('ki',s[8]==='ai');$('.bl-cap').classList.toggle('one',one);if(one){b.src=a.src='img/'+s[6]}else{b.src='img/'+s[6]+'-b.jpg';a.src='img/'+s[6]+'-a.jpg'}a.onload=()=>{if(a.naturalWidth)blc.style.aspectRatio=a.naturalWidth+'/'+a.naturalHeight};blc.style.aspectRatio=s[7]?'368/620':'800/490';blc.style.maxWidth=s[7]?'340px':'';$('.bl-cap').style.maxWidth=s[7]?'340px':'';blc.style.setProperty('--x','50%');$('#bl-name').textContent=s[8]==='ai'?T('Hier kommen bald Ihre eigenen Fotos.','Your own photos will appear here soon.','Здесь скоро будут ваши фото.'):s[8]==='p'?T('Beispiel aus Ekaterinas Portfolio','Example from Ekaterina’s portfolio','Пример из портфолио Кати'):s[8]!==undefined?T('Beispiel: ','Example: ','Пример: ')+T(S[s[8]][0],S[s[8]][1]):T(s[0],s[1]);}
 function renderSvc(){const ul=$('#svc');ul.innerHTML='';S.forEach((s,i)=>{const li=document.createElement('li');if(i===selS)li.classList.add('on');
   li.innerHTML='<span class="n">'+T(s[0],s[1])+'</span><span class="pr"><b>CHF '+s[4]+'</b>'+(s[5]?'<s>CHF '+s[5]+'</s>':'')+'</span><span class="d">'+T(s[2],s[3])+'</span>';
   const pick=()=>{selS=i;$$('#svc li').forEach((x,k)=>x.classList.toggle('on',k===i));setPic(i)};
