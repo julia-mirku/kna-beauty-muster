@@ -431,7 +431,6 @@ section[id]{scroll-margin-top:12px}
 /* v17: фактура как у My Beauty Home — тот же файл bg_putz.webp, 640px, те же мягкие пятна (сливовые — в тоне K&A) */body{background-image:radial-gradient(900px 700px at 0% 4%,rgba(236,213,219,.6),transparent 70%),radial-gradient(800px 700px at 100% 20%,rgba(85,44,70,.07),transparent 70%),radial-gradient(1000px 800px at 0% 42%,rgba(236,213,219,.65),transparent 70%),radial-gradient(900px 700px at 100% 62%,rgba(236,213,219,.7),transparent 70%),radial-gradient(900px 700px at 0% 82%,rgba(85,44,70,.06),transparent 70%),linear-gradient(rgba(247,244,245,.25),rgba(247,244,245,.25)),url(img/bg_putz.webp);background-size:auto,auto,auto,auto,auto,auto,640px 640px}
 /* v18: фактура 1 на 75% (вуаль 25% цвета фона); шапка одна всё время — та же фактура, не меняется при прокрутке */
 header,header.solid{background-color:var(--plaster);background-image:linear-gradient(rgba(247,244,245,.25),rgba(247,244,245,.25)),url(img/bg_putz.webp);background-size:auto,640px 640px;background-position:0 0,0 calc(-1 * var(--dh,0px));background-repeat:repeat,repeat;box-shadow:none}
-header.hide{transform:none}
 .ek-ph{padding:14px;background:#fff;box-shadow:var(--sh)}
 .ek-ph img{border-radius:calc(var(--r) - 8px)}
 .kicker::before{width:30px}
@@ -468,25 +467,14 @@ header.hide{transform:none}
 }
 @media (max-width:340px){.hero .kicker{letter-spacing:.1em}}
 
-/* v23: варианты калькулятора (женщины) */
-.vsw{display:inline-flex;align-items:center;gap:4px;margin:0 0 12px;padding:3px;border-radius:999px;border:1px dashed var(--line);font:600 12px var(--sans);color:var(--muted)}
-.vsw span{padding:0 6px 0 8px}.vsw button{font:700 12px var(--sans);border:0;background:none;color:var(--muted);padding:4px 10px;border-radius:999px;cursor:pointer}.vsw button.on{background:var(--plum);color:#fff}
-.book{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px 16px 18px;box-shadow:var(--sh)}
-.bk-head{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:10px;margin-bottom:14px}
-.bk-ar{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--plum);transition:background .2s,border-color .2s,opacity .2s}
-.bk-ar svg{width:18px;height:18px}.bk-ar:disabled{opacity:.35;cursor:default}
-@media (hover:hover){.bk-ar:not(:disabled):hover{border-color:var(--plum);background:var(--blush)}}
-.bk-t{text-align:center}.bk-t b{display:block;font:600 20px var(--serif);color:var(--ink)}
-.bk-dots{display:flex;justify-content:center;gap:6px;margin-top:6px}.bk-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:var(--line);cursor:pointer}.bk-dots button.on{background:var(--plum);width:18px;border-radius:4px}
-.bk-pages{display:grid;grid-template-columns:minmax(0,1fr)}.book,.bk-page,.bk-t{min-width:0}.bk-page{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .25s}.bk-page.on{visibility:visible;opacity:1}
-.bk-page .zgroup{margin-bottom:12px}.bk-page .zgroup:last-child{margin-bottom:0}
+/* калькулятор женщин: сетка */
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .chip.tile{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;column-gap:6px;row-gap:2px;padding:8px 11px 10px;line-height:1.25}.chip.tile .tn{grid-column:1/-1;overflow-wrap:break-word}.chip.tile{font-size:14.5px}
 .chip.tile em{font:600 11.5px var(--sans);font-style:normal;color:var(--plum);min-height:14px;letter-spacing:.01em}
 .chip.tile small{margin-left:0}
 .chip.tile.on::before{content:none}.chip.tile{position:relative}
 @media (max-width:900px){.planner{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:560px){.bk-page .chips{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:1fr 1fr}.bk-t b{font-size:17px}.book{padding:12px 12px 14px}}
+@media (max-width:560px){.tiles{grid-template-columns:1fr 1fr}}
 
 /* v24: список услуг Brauen & Wimpern — строки-карточки с лёгкой рамкой; наведение и выбранная — светлее фона + обводка */
 .svc{border-top:0;display:grid;gap:6px}
@@ -500,11 +488,12 @@ header.hide{transform:none}
 .days button{min-width:0}
 @media (max-width:380px){.days{gap:4px}}
 @media (max-width:420px){.visit .box{padding:24px 22px}.wknd{padding:12px;font-size:14px}}
+header{transition:transform .5s ease}
 </style>
 </head>
 <body>
 
-<div class="draft" id="draft"><span data-l="de">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht – einige Links und Funktionen sind noch nicht aktiv.</span><span data-l="en">Website draft by Julia &amp; Robin Mirku · preview only – some links and features are not active yet.</span><span data-l="ru">Черновик сайта от Julia &amp; Robin Mirku · только для просмотра – некоторые ссылки и функции пока не работают.</span></div>
+<div class="draft" id="draft"><span data-l="de">Website-Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht</span><span data-l="en">Website draft by Julia &amp; Robin Mirku · preview only</span><span data-l="ru">Черновик сайта от Julia &amp; Robin Mirku · только для просмотра</span></div>
 
 <header id="hdr">
   <div class="wrap hdr">
@@ -581,7 +570,7 @@ header.hide{transform:none}
     <div class="seg" role="tablist"><button class="on" data-mode="w"><span data-l="de">Für Frauen</span><span data-l="en">For women</span><span data-l="ru">Для женщин</span></button><button data-mode="m"><span data-l="de">Für Männer</span><span data-l="en">For men</span><span data-l="ru">Для мужчин</span></button></div>
     </div>
     <div class="planner">
-      <div class="rv"><div class="vsw" id="vsw"><span>Вариант</span><button data-v="a">A</button><button data-v="b">B</button></div><div class="save save-m" id="save-m"></div><div id="zones"></div></div>
+      <div class="rv"><div class="save save-m" id="save-m"></div><div id="zones"></div></div>
       <aside class="sum" aria-live="polite">
         <h3><span data-l="de">Dein Termin</span><span data-l="en">Your appointment</span><span data-l="ru">Ваш визит</span></h3>
         <ul id="sum-list"></ul>
@@ -741,7 +730,7 @@ header.hide{transform:none}
 <text class="map-st"><textPath href="#st2" startOffset="50%" text-anchor="middle">Otto-Jaag-Strasse</textPath></text>
 <text class="map-st"><textPath href="#st3" startOffset="50%" text-anchor="middle">Im Altried</textPath></text>
 <g class="map-stop"><circle cx="534" cy="181" r="9" fill="#3A2433"/><path d="M530.5 177h7M534 177v8" stroke="#F6F2F4" stroke-width="1.8" stroke-linecap="round"/><text x="549" y="171" class="map-lb">Altried</text><text x="549" y="187" class="map-sm"><tspan data-l="de">Tram &amp; Bus</tspan><tspan data-l="en">Tram &amp; bus</tspan><tspan data-l="ru">Трамвай и автобус</tspan></text></g>
-<g class="map-pin"><circle cx="500" cy="291" r="22" fill="#6E3C5C" opacity=".13"/><path d="M500 287 c0 0 -15 -13 -15 -25 a15 15 0 0 1 30 0 c0 12 -15 25 -15 25z" fill="#6E3C5C" stroke="#F6F3EF" stroke-width="2.5"/><circle cx="500" cy="262" r="5.5" fill="#F6F3EF"/><g transform="translate(526 289)"><rect x="0" y="-27" width="150" height="50" rx="12" fill="#F6F3EF" stroke="#E8C9D7" stroke-width="1.5"/><text x="14" y="-6" class="map-nm">Kn’A Beauty</text><text x="14" y="12" class="map-sm">Im Altried 1A</text></g></g>
+<g class="map-pin"><circle cx="500" cy="291" r="22" fill="#6E3C5C" opacity=".13"/><path d="M500 289 L486.87 265.25 A15 15 0 1 1 513.13 265.25 Z" fill="#6E3C5C" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><circle cx="500" cy="258" r="5.5" fill="#FFFFFF"/><g transform="translate(526 289)"><rect x="0" y="-27" width="150" height="50" rx="12" fill="#F6F3EF" stroke="#E8C9D7" stroke-width="1.5"/><text x="14" y="-6" class="map-nm">Kn’A Beauty</text><text x="14" y="12" class="map-sm">Im Altried 1A</text></g></g>
 </svg>
       <figcaption>© OpenStreetMap</figcaption>
       <a class="map-a" href="https://www.google.com/maps/search/?api=1&amp;query=Im+Altried+1A,+8051+Z%C3%BCrich" target="_blank" rel="noopener" aria-label="Google Maps: Im Altried 1A, 8051 Zürich"></a>
@@ -793,8 +782,8 @@ const hdr=$('#hdr'),draft=$('#draft');document.documentElement.style.setProperty
 addEventListener('scroll',()=>{const y=scrollY;
   if(!draftGone&&y>20){draftGone=true;draft.style.marginTop=-draft.offsetHeight+'px';draft.classList.add('gone')}
   
-  const keep=false;
-  if(false);else if(keep)hdr.classList.remove('hide');else if(y<lastY-6||y<400)hdr.classList.remove('hide');document.body.classList.toggle('hh',hdr.classList.contains('hide'));
+  /* v26: вниз — шапка плавно уходит; чуть вверх с любого места — плавно возвращается */
+  if(y<=hdr.offsetHeight)hdr.classList.remove('hide');else if(y>lastY+2)hdr.classList.add('hide');else if(y<lastY-1)hdr.classList.remove('hide');document.body.classList.toggle('hh',hdr.classList.contains('hide'));
   lastY=y},{passive:true});
 
 /* hours */
@@ -838,7 +827,6 @@ let mode='w';const sel={w:new Set(),m:new Set()};
 const fmt=m=>{const h=Math.floor(m/60),r=m%60;return (h?h+({de:' Std. ',en:' h ',ru:' ч '}[L]):'')+(r?r+({de:' Min.',en:' min',ru:' мин'}[L]):'')||'0'};
 const pname=p=>Array.isArray(p.n)?T(p.n[0],p.n[1]):p.n;
 const tagsOf=z=>(z[5]||'').split(' ').filter(Boolean);
-let VAR=(new URLSearchParams(location.search).get('v')||'a').toLowerCase()==='b'?'b':'a';
 function zoneList(){return (mode==='w'?W:M).flatMap(g=>g.z)}
 function pkgList(){return mode==='w'?WP:MP}
 /* best set of non-overlapping packages (max saving) */
@@ -858,26 +846,13 @@ function renderZones(){const box=$('#zones');box.innerHTML='';const data=mode===
       const b=document.createElement('button');b.className='pkg'+(on?' on':'');b.innerHTML='<b>'+p.n+'</b><span>'+desc+'</span><i>CHF '+p.p+'</i><s>CHF '+base+'</s>';
       b.addEventListener('click',()=>{if(on)p.need.forEach(k=>sel.m.delete(k));else p.need.forEach(k=>{const z=zl.find(x=>x[0]===k);if(!sel.m.has(k))toggleZone(z)});renderZones();renderSum()});c.appendChild(b)});
     d.appendChild(c);box.appendChild(d)}
-  if(mode==='w'){(VAR==='b'?wGrid:wBook)(box,data);return}
+  if(mode==='w'){wGrid(box,data);return}
   data.forEach(gr=>box.appendChild(zGroup(gr)))}
 function zChip(z){const b=document.createElement('button');b.className='chip'+(sel[mode].has(z[0])?' on':'');b.innerHTML=T(z[1],z[2]).replace(/ (\S+)$/,'\u00a0$1')+' <small>'+z[3]+'.–</small>';
   b.addEventListener('click',()=>{toggleZone(z);renderZones();renderSum()});return b}
 function zGroup(gr){const d=document.createElement('div');d.className='zgroup';d.innerHTML='<h4>'+T(gr.g[0],gr.g[1])+'</h4>';const c=document.createElement('div');c.className='chips';
   gr.z.forEach(z=>c.appendChild(zChip(z)));d.appendChild(c);return d}
-/* v23: вариант A — книжечка (страницы по частям тела, стрелки слева/справа) */
-let bkP=0;const BKP=[[0],[1],[2],[3,4]];
-function wBook(box,data){const bk=document.createElement('div');bk.className='book';
-  const ttl=i=>BKP[i].map(k=>T(data[k].g[0],data[k].g[1])).join(' · ');
-  const arr=(c,d)=>'<button class="bk-ar '+c+'" aria-label="'+T(c==='prev'?'zurück':'weiter',c==='prev'?'back':'next',c==='prev'?'назад':'дальше')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="'+d+'"/></svg></button>';
-  bk.innerHTML='<div class="bk-head">'+arr('prev','M15 5l-7 7 7 7')+'<div class="bk-t"><b></b><span class="bk-dots"></span></div>'+arr('next','M9 5l7 7-7 7')+'</div><div class="bk-pages"></div>';
-  const pages=bk.querySelector('.bk-pages'),dots=bk.querySelector('.bk-dots');
-  BKP.forEach((ks,i)=>{const pg=document.createElement('div');pg.className='bk-page';ks.forEach(k=>{const g=zGroup(data[k]);if(ks.length<2)g.querySelector('h4').remove();pg.appendChild(g)});pages.appendChild(pg);
-    const dt=document.createElement('button');dt.setAttribute('aria-label',ttl(i));dt.addEventListener('click',()=>go(i));dots.appendChild(dt)});
-  const go=i=>{bkP=Math.max(0,Math.min(BKP.length-1,i));[...pages.children].forEach((x,k)=>x.classList.toggle('on',k===bkP));[...dots.children].forEach((x,k)=>x.classList.toggle('on',k===bkP));
-    bk.querySelector('.bk-t b').textContent=ttl(bkP);bk.querySelector('.prev').disabled=bkP===0;bk.querySelector('.next').disabled=bkP===BKP.length-1};
-  bk.querySelector('.prev').addEventListener('click',()=>go(bkP-1));bk.querySelector('.next').addEventListener('click',()=>go(bkP+1));
-  box.appendChild(bk);go(bkP)}
-/* v23: вариант B — плотная сетка по 4 (телефон 2) */
+/* калькулятор женщин: плотная сетка по 4 (телефон 2) */
 function wGrid(box,data){const c=document.createElement('div');c.className='tiles';
   data.forEach(gr=>gr.z.forEach((z,i)=>{const b=zChip(z);b.classList.add('tile');b.innerHTML='<em>'+(i===0?T(gr.g[0],gr.g[1]):'')+'</em><small>'+z[3]+'.–</small><span class="tn">'+T(z[1],z[2]).replace(/ (\S+)$/,'\u00a0$1')+'</span>';if(i===0)b.classList.add('first');c.appendChild(b)}));
   box.appendChild(c)}
@@ -892,8 +867,7 @@ function renderSum(){const list=$('#sum-list');list.innerHTML='';let price=0,tim
   const sm=$('#save-m');sm.classList.remove('show');sm.innerHTML='';if(notes.length){save.innerHTML=notes.join('<br>');save.classList.add('show');sm.innerHTML=save.innerHTML;sm.classList.add('show')}
   rows.forEach(r=>{const li=document.createElement('li');li.innerHTML='<span>'+r[0]+(r[2]?'<small>'+r[2]+'</small>':'')+'</span><span>CHF '+r[1]+'</span>';list.appendChild(li)});
   $('#sum-empty').style.display=rows.length?'none':'';$('#sum-price').textContent=price;$('#sum-time').textContent=rows.length?T('ca. ','approx. ')+fmt(time):T('Noch keine Zone gewählt','Nothing selected yet');$('.sum').classList.toggle('zero',!rows.length);}
-$$('#vsw button').forEach(b=>{b.classList.toggle('on',b.dataset.v===VAR);b.addEventListener('click',()=>{VAR=b.dataset.v;$$('#vsw button').forEach(x=>x.classList.toggle('on',x===b));renderZones();glue(document.body);glueEnd(document.body);chipFit()})});
-$$('.seg button').forEach(b=>b.addEventListener('click',()=>{$('#vsw').style.display=b.dataset.mode==='w'?'':'none';mode=b.dataset.mode;$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));renderZones();renderSum()}));
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));renderZones();renderSum()}));
 
 /* men cards */
 function renderMen(){const box=$('#mlist');box.innerHTML='';const zl=M.flatMap(g=>g.z);MP.forEach(p=>{const zs=p.need.map(k=>zl.find(z=>z[0]===k));const d=document.createElement('div');d.className='mcard';d.innerHTML='<b>'+p.n+'</b><span>'+zs.map(z=>'<span class="zn">'+T(z[1],z[2])+'</span>').join(' + ')+'</span><div class="mp"><i>CHF '+p.p+'</i><s>CHF '+zs.reduce((a,z)=>a+z[3],0)+'</s></div>';box.appendChild(d)})}
