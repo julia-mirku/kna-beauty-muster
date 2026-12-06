@@ -426,7 +426,7 @@ section[id]{scroll-margin-top:12px}
 @media (max-width:700px){:root{--kachel:380px}}
 /* v17: фактура как у My Beauty Home — тот же файл bg_putz.webp, 640px, те же мягкие пятна (сливовые — в тоне K&A) */body{background-image:radial-gradient(900px 700px at 0% 4%,rgba(236,213,219,.6),transparent 70%),radial-gradient(800px 700px at 100% 20%,rgba(85,44,70,.07),transparent 70%),radial-gradient(1000px 800px at 0% 42%,rgba(236,213,219,.65),transparent 70%),radial-gradient(900px 700px at 100% 62%,rgba(236,213,219,.7),transparent 70%),radial-gradient(900px 700px at 0% 82%,rgba(85,44,70,.06),transparent 70%),linear-gradient(rgba(247,244,245,.25),rgba(247,244,245,.25)),url(img/bg_putz.webp);background-size:auto,auto,auto,auto,auto,auto,640px 640px}
 /* v18: фактура 1 на 75% (вуаль 25% цвета фона); шапка одна всё время — та же фактура, не меняется при прокрутке */
-header,header.solid{background-color:var(--plaster);background-image:radial-gradient(900px 700px at 0% 4%,rgba(236,213,219,.6),transparent 70%),linear-gradient(rgba(247,244,245,.25),rgba(247,244,245,.25)),url(img/bg_putz.webp);background-size:auto,auto,640px 640px;background-position:0 0,0 0,0 calc(-1 * var(--dh,0px));background-repeat:no-repeat,repeat,repeat;box-shadow:none}
+header,header.solid{background-color:var(--plaster);background-image:linear-gradient(rgba(247,244,245,.25),rgba(247,244,245,.25)),url(img/bg_putz.webp);background-size:auto,640px 640px;background-position:0 0,0 calc(-1 * var(--dh,0px));background-repeat:repeat,repeat;box-shadow:none}
 header.hide{transform:none}
 .ek-ph{padding:14px;background:#fff;box-shadow:var(--sh)}
 .ek-ph img{border-radius:calc(var(--r) - 8px)}
