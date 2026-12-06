@@ -278,7 +278,7 @@ nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;borde
 .nw{display:inline}
 @media (min-width:621px){.nw{white-space:nowrap}}
 .wstrip h3{font-size:clamp(16px,1.22vw,19px)}
-@media (min-width:1200px){.wstrip h3{white-space:nowrap}}
+@media (min-width:1200px){.wstrip h3{white-space:normal;overflow-wrap:break-word} /* v20: названия не выходят за карточку */}
 .step div b{font-size:15px}
 .zn{white-space:nowrap}
 .slide p{white-space:nowrap}
