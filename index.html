@@ -424,7 +424,10 @@ section[id]{scroll-margin-top:12px}
 /* v14: настоящая фактура — венецианская штукатурка их стены (room-4), бесшовная плитка, слабо */
 :root{--kachel:520px}
 @media (max-width:700px){:root{--kachel:380px}}
-/* v17: фактура как у My Beauty Home — тот же файл bg_putz.webp, 640px, те же мягкие пятна (сливовые — в тоне K&A) */body{background-image:radial-gradient(900px 700px at 0% 4%,rgba(236,213,219,.6),transparent 70%),radial-gradient(800px 700px at 100% 20%,rgba(85,44,70,.07),transparent 70%),radial-gradient(1000px 800px at 0% 42%,rgba(236,213,219,.65),transparent 70%),radial-gradient(900px 700px at 100% 62%,rgba(236,213,219,.7),transparent 70%),radial-gradient(900px 700px at 0% 82%,rgba(85,44,70,.06),transparent 70%),url(img/bg_putz.webp);background-size:auto,auto,auto,auto,auto,640px 640px}
+/* v17: фактура как у My Beauty Home — тот же файл bg_putz.webp, 640px, те же мягкие пятна (сливовые — в тоне K&A) */body{background-image:radial-gradient(900px 700px at 0% 4%,rgba(236,213,219,.6),transparent 70%),radial-gradient(800px 700px at 100% 20%,rgba(85,44,70,.07),transparent 70%),radial-gradient(1000px 800px at 0% 42%,rgba(236,213,219,.65),transparent 70%),radial-gradient(900px 700px at 100% 62%,rgba(236,213,219,.7),transparent 70%),radial-gradient(900px 700px at 0% 82%,rgba(85,44,70,.06),transparent 70%),linear-gradient(rgba(247,244,245,.25),rgba(247,244,245,.25)),url(img/bg_putz.webp);background-size:auto,auto,auto,auto,auto,auto,640px 640px}
+/* v18: фактура 1 на 75% (вуаль 25% цвета фона); шапка одна всё время — та же фактура, не меняется при прокрутке */
+header,header.solid{background-color:var(--plaster);background-image:radial-gradient(900px 700px at 0% 4%,rgba(236,213,219,.6),transparent 70%),linear-gradient(rgba(247,244,245,.25),rgba(247,244,245,.25)),url(img/bg_putz.webp);background-size:auto,auto,640px 640px;background-position:0 0,0 0,0 calc(-1 * var(--dh,0px));background-repeat:no-repeat,repeat,repeat;box-shadow:none}
+header.hide{transform:none}
 .ek-ph{padding:14px;background:#fff;box-shadow:var(--sh)}
 .ek-ph img{border-radius:calc(var(--r) - 8px)}
 .kicker::before{width:30px}
@@ -747,12 +750,12 @@ function setLang(l){L=l;$$('[data-ar]').forEach(e=>e.setAttribute('aria-label',e
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>{const y=scrollY;setLang(b.dataset.set);scrollTo(0,y)}));
 
 /* draft bar + header */
-const hdr=$('#hdr'),draft=$('#draft');let lastY=0,draftGone=false;
+const hdr=$('#hdr'),draft=$('#draft');document.documentElement.style.setProperty('--dh',draft.offsetHeight+'px');let lastY=0,draftGone=false;
 addEventListener('scroll',()=>{const y=scrollY;
   if(!draftGone&&y>20){draftGone=true;draft.style.marginTop=-draft.offsetHeight+'px';draft.classList.add('gone')}
-  hdr.classList.toggle('solid',y>10);
+  
   const keep=false;
-  if(y>lastY+6&&y>400&&!keep)hdr.classList.add('hide');else if(keep)hdr.classList.remove('hide');else if(y<lastY-6||y<400)hdr.classList.remove('hide');document.body.classList.toggle('hh',hdr.classList.contains('hide'));
+  if(false);else if(keep)hdr.classList.remove('hide');else if(y<lastY-6||y<400)hdr.classList.remove('hide');document.body.classList.toggle('hh',hdr.classList.contains('hide'));
   lastY=y},{passive:true});
 
 /* hours */
