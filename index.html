@@ -467,6 +467,26 @@ header.hide{transform:none}
  .hero-note{position:absolute;top:12px;right:12px;bottom:auto;background:rgba(247,244,245,.82);padding:3px 8px;border-radius:8px;font-size:11px}
 }
 @media (max-width:340px){.hero .kicker{letter-spacing:.1em}}
+
+/* v23: варианты калькулятора (женщины) */
+.vsw{display:inline-flex;align-items:center;gap:4px;margin:0 0 12px;padding:3px;border-radius:999px;border:1px dashed var(--line);font:600 12px var(--sans);color:var(--muted)}
+.vsw span{padding:0 6px 0 8px}.vsw button{font:700 12px var(--sans);border:0;background:none;color:var(--muted);padding:4px 10px;border-radius:999px;cursor:pointer}.vsw button.on{background:var(--plum);color:#fff}
+.book{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px 16px 18px;box-shadow:var(--sh)}
+.bk-head{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:10px;margin-bottom:14px}
+.bk-ar{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--plum);transition:background .2s,border-color .2s,opacity .2s}
+.bk-ar svg{width:18px;height:18px}.bk-ar:disabled{opacity:.35;cursor:default}
+@media (hover:hover){.bk-ar:not(:disabled):hover{border-color:var(--plum);background:var(--blush)}}
+.bk-t{text-align:center}.bk-t b{display:block;font:600 20px var(--serif);color:var(--ink)}
+.bk-dots{display:flex;justify-content:center;gap:6px;margin-top:6px}.bk-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:var(--line);cursor:pointer}.bk-dots button.on{background:var(--plum);width:18px;border-radius:4px}
+.bk-pages{display:grid;grid-template-columns:minmax(0,1fr)}.book,.bk-page,.bk-t{min-width:0}.bk-page{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .25s}.bk-page.on{visibility:visible;opacity:1}
+.bk-page .zgroup{margin-bottom:12px}.bk-page .zgroup:last-child{margin-bottom:0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chip.tile{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;column-gap:6px;row-gap:2px;padding:8px 11px 10px;line-height:1.25}.chip.tile .tn{grid-column:1/-1;overflow-wrap:break-word}.chip.tile{font-size:14.5px}
+.chip.tile em{font:600 11.5px var(--sans);font-style:normal;color:var(--plum);min-height:14px;letter-spacing:.01em}
+.chip.tile small{margin-left:0}
+.chip.tile.on::before{content:none}.chip.tile{position:relative}
+@media (max-width:900px){.planner{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.bk-page .chips{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:1fr 1fr}.bk-t b{font-size:17px}.book{padding:12px 12px 14px}}
 </style>
 </head>
 <body>
@@ -548,7 +568,7 @@ header.hide{transform:none}
     <div class="seg" role="tablist"><button class="on" data-mode="w"><span data-l="de">Für Frauen</span><span data-l="en">For women</span><span data-l="ru">Для женщин</span></button><button data-mode="m"><span data-l="de">Für Männer</span><span data-l="en">For men</span><span data-l="ru">Для мужчин</span></button></div>
     </div>
     <div class="planner">
-      <div class="rv"><div class="save save-m" id="save-m"></div><div id="zones"></div></div>
+      <div class="rv"><div class="vsw" id="vsw"><span>Вариант</span><button data-v="a">A</button><button data-v="b">B</button></div><div class="save save-m" id="save-m"></div><div id="zones"></div></div>
       <aside class="sum" aria-live="polite">
         <h3><span data-l="de">Dein Termin</span><span data-l="en">Your appointment</span><span data-l="ru">Ваш визит</span></h3>
         <ul id="sum-list"></ul>
@@ -747,7 +767,7 @@ header.hide{transform:none}
 (function(){const m=document.querySelector('.map-svg');if(!m)return;const f=()=>m.setAttribute('viewBox',m.parentNode.clientWidth<700?'270 115 460 350':'0 0 1000 560');f();addEventListener('resize',f);})();
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 let L='de';
-const RUD={"Nachpflege": "После процедуры", "Brazilian & SPA-Ritual": "Бразильское бикини и SPA-ритуал", "Gesicht": "Лицо", "Augenbrauen": "Брови", "Oberlippe": "Верхняя губа", "Kinn": "Подбородок", "Wangen": "Щёки", "Nase": "Нос", "Oberkörper": "Верх тела", "Achseln": "Подмышки", "Arme ganz": "Руки полностью", "Arme halb": "Руки до локтя", "Bauchlinie": "Линия живота", "Brustwarzen": "Ареолы", "Rücken ganz": "Спина полностью", "Rücken halb": "Половина спины", "Intimbereich": "Интимная зона", "Brazilian inkl. Pofalte": "Бразильское бикини (вкл. межъяго\u00adдичную зону)", "Bikinizone": "Линия бикини", "Po": "Ягодицы", "Pofalte": "Межъягодичная зона", "Beine & Füsse": "Ноги и стопы", "Beine komplett": "Ноги полностью", "Beine halb": "Ноги до колена", "Zehen": "Пальцы ног", "Danach": "После процедуры", "SPA-Ritual": "SPA-ритуал", "Brust": "Грудь", "Bauch": "Живот", "Schultern": "Плечи", "Intimbereich & Beine": "Интимная зона и ноги", "Intimbereich ": "", "Brazilian": "Бразильское бикини", "Kopf": "Голова", "Nacken": "Шея", "Ohren": "Уши", "Pakete": "Пакеты", "Geschlossen": "Закрыто", "Heute · ": "Сегодня · ", "ca. ": "около ", "Noch keine Zone gewählt": "Пока ничего не выбрано", "Noch keine Zone gewählt.": "Пока ничего не выбрано.", "Vorher/Nachher": "До/после", "Vorher": "До", "Nachher": "После", "Wimpernlifting inkl. Färben": "Ламинирование ресниц с окрашиванием", "Wimpern & Brauen: Lifting, Färben, Korrektur": "Ресницы и брови: ламинирование, окрашивание, коррекция", "Augenbrauenlifting – alles inklusive": "Ламинирование бровей – всё включено", "Augenbrauenkorrektur inkl. Färben": "Коррекция бровей с окрашиванием", "Augenbrauen färben": "Окрашивание бровей", "Wimpern färben": "Окрашивание ресниц", "Augenbrauenkorrektur ohne Färben": "Коррекция бровей без окрашивания", "Augenbrauenlifting ohne Färben": "Ламинирование бровей без окрашивания", "Augenbrauen aufhellen": "Осветление бровей", "1 Std. 20 Min.": "1 ч 20 мин", "1 Std. 35 Min.": "1 ч 35 мин", "1 Std. 15 Min.": "1 ч 15 мин", "45 Min.": "45 мин", "35 Min.": "35 мин", "15 Min.": "15 мин", "40 Min.": "40 мин", "30 Min.": "30 мин", "_": ""};
+const RUD={"Nachpflege": "После процедуры", "Brazilian & SPA-Ritual": "Бразильское бикини и SPA-ритуал", "Gesicht": "Лицо", "Augenbrauen": "Брови", "Oberlippe": "Верхняя губа", "Kinn": "Подбородок", "Wangen": "Щёки", "Nase": "Нос", "Oberkörper": "Верх тела", "Achseln": "Подмышки", "Arme ganz": "Руки полностью", "Arme halb": "Руки до локтя", "Bauchlinie": "Линия живота", "Brustwarzen": "Ареолы", "Rücken ganz": "Спина полностью", "Rücken halb": "Половина спины", "Intimbereich": "Интимная зона", "Brazilian inkl. Pofalte": "Бразильское бикини (вкл. межъяго\u00adдичную зону)", "Bikinizone": "Линия бикини", "Po": "Ягодицы", "Pofalte": "Межъяго\u00adдичная зона", "Beine & Füsse": "Ноги и стопы", "Beine komplett": "Ноги полностью", "Beine halb": "Ноги до колена", "Zehen": "Пальцы ног", "Danach": "После процедуры", "SPA-Ritual": "SPA-ритуал", "Brust": "Грудь", "Bauch": "Живот", "Schultern": "Плечи", "Intimbereich & Beine": "Интимная зона и ноги", "Intimbereich ": "", "Brazilian": "Бразильское бикини", "Kopf": "Голова", "Nacken": "Шея", "Ohren": "Уши", "Pakete": "Пакеты", "Geschlossen": "Закрыто", "Heute · ": "Сегодня · ", "ca. ": "около ", "Noch keine Zone gewählt": "Пока ничего не выбрано", "Noch keine Zone gewählt.": "Пока ничего не выбрано.", "Vorher/Nachher": "До/после", "Vorher": "До", "Nachher": "После", "Wimpernlifting inkl. Färben": "Ламинирование ресниц с окрашиванием", "Wimpern & Brauen: Lifting, Färben, Korrektur": "Ресницы и брови: ламинирование, окрашивание, коррекция", "Augenbrauenlifting – alles inklusive": "Ламинирование бровей – всё включено", "Augenbrauenkorrektur inkl. Färben": "Коррекция бровей с окрашиванием", "Augenbrauen färben": "Окрашивание бровей", "Wimpern färben": "Окрашивание ресниц", "Augenbrauenkorrektur ohne Färben": "Коррекция бровей без окрашивания", "Augenbrauenlifting ohne Färben": "Ламинирование бровей без окрашивания", "Augenbrauen aufhellen": "Осветление бровей", "1 Std. 20 Min.": "1 ч 20 мин", "1 Std. 35 Min.": "1 ч 35 мин", "1 Std. 15 Min.": "1 ч 15 мин", "45 Min.": "45 мин", "35 Min.": "35 мин", "15 Min.": "15 мин", "40 Min.": "40 мин", "30 Min.": "30 мин", "_": ""};
 const T=(de,en,ru)=>L==='de'?de:L==='en'?en:(ru!==undefined?ru:(RUD[de]!==undefined?RUD[de]:en));
 
 /* language */
@@ -805,6 +825,7 @@ let mode='w';const sel={w:new Set(),m:new Set()};
 const fmt=m=>{const h=Math.floor(m/60),r=m%60;return (h?h+({de:' Std. ',en:' h ',ru:' ч '}[L]):'')+(r?r+({de:' Min.',en:' min',ru:' мин'}[L]):'')||'0'};
 const pname=p=>Array.isArray(p.n)?T(p.n[0],p.n[1]):p.n;
 const tagsOf=z=>(z[5]||'').split(' ').filter(Boolean);
+let VAR=(new URLSearchParams(location.search).get('v')||'a').toLowerCase()==='b'?'b':'a';
 function zoneList(){return (mode==='w'?W:M).flatMap(g=>g.z)}
 function pkgList(){return mode==='w'?WP:MP}
 /* best set of non-overlapping packages (max saving) */
@@ -824,10 +845,29 @@ function renderZones(){const box=$('#zones');box.innerHTML='';const data=mode===
       const b=document.createElement('button');b.className='pkg'+(on?' on':'');b.innerHTML='<b>'+p.n+'</b><span>'+desc+'</span><i>CHF '+p.p+'</i><s>CHF '+base+'</s>';
       b.addEventListener('click',()=>{if(on)p.need.forEach(k=>sel.m.delete(k));else p.need.forEach(k=>{const z=zl.find(x=>x[0]===k);if(!sel.m.has(k))toggleZone(z)});renderZones();renderSum()});c.appendChild(b)});
     d.appendChild(c);box.appendChild(d)}
-  data.forEach(gr=>{const d=document.createElement('div');d.className='zgroup';d.innerHTML='<h4>'+T(gr.g[0],gr.g[1])+'</h4>';const c=document.createElement('div');c.className='chips';
-    gr.z.forEach(z=>{const b=document.createElement('button');b.className='chip'+(sel[mode].has(z[0])?' on':'');b.innerHTML=T(z[1],z[2]).replace(/ (\S+)$/,'\u00a0$1')+' <small>'+z[3]+'.–</small>';
-      b.addEventListener('click',()=>{toggleZone(z);renderZones();renderSum()});c.appendChild(b)});
-    d.appendChild(c);box.appendChild(d)})}
+  if(mode==='w'){(VAR==='b'?wGrid:wBook)(box,data);return}
+  data.forEach(gr=>box.appendChild(zGroup(gr)))}
+function zChip(z){const b=document.createElement('button');b.className='chip'+(sel[mode].has(z[0])?' on':'');b.innerHTML=T(z[1],z[2]).replace(/ (\S+)$/,'\u00a0$1')+' <small>'+z[3]+'.–</small>';
+  b.addEventListener('click',()=>{toggleZone(z);renderZones();renderSum()});return b}
+function zGroup(gr){const d=document.createElement('div');d.className='zgroup';d.innerHTML='<h4>'+T(gr.g[0],gr.g[1])+'</h4>';const c=document.createElement('div');c.className='chips';
+  gr.z.forEach(z=>c.appendChild(zChip(z)));d.appendChild(c);return d}
+/* v23: вариант A — книжечка (страницы по частям тела, стрелки слева/справа) */
+let bkP=0;const BKP=[[0],[1],[2],[3,4]];
+function wBook(box,data){const bk=document.createElement('div');bk.className='book';
+  const ttl=i=>BKP[i].map(k=>T(data[k].g[0],data[k].g[1])).join(' · ');
+  const arr=(c,d)=>'<button class="bk-ar '+c+'" aria-label="'+T(c==='prev'?'zurück':'weiter',c==='prev'?'back':'next',c==='prev'?'назад':'дальше')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="'+d+'"/></svg></button>';
+  bk.innerHTML='<div class="bk-head">'+arr('prev','M15 5l-7 7 7 7')+'<div class="bk-t"><b></b><span class="bk-dots"></span></div>'+arr('next','M9 5l7 7-7 7')+'</div><div class="bk-pages"></div>';
+  const pages=bk.querySelector('.bk-pages'),dots=bk.querySelector('.bk-dots');
+  BKP.forEach((ks,i)=>{const pg=document.createElement('div');pg.className='bk-page';ks.forEach(k=>{const g=zGroup(data[k]);if(ks.length<2)g.querySelector('h4').remove();pg.appendChild(g)});pages.appendChild(pg);
+    const dt=document.createElement('button');dt.setAttribute('aria-label',ttl(i));dt.addEventListener('click',()=>go(i));dots.appendChild(dt)});
+  const go=i=>{bkP=Math.max(0,Math.min(BKP.length-1,i));[...pages.children].forEach((x,k)=>x.classList.toggle('on',k===bkP));[...dots.children].forEach((x,k)=>x.classList.toggle('on',k===bkP));
+    bk.querySelector('.bk-t b').textContent=ttl(bkP);bk.querySelector('.prev').disabled=bkP===0;bk.querySelector('.next').disabled=bkP===BKP.length-1};
+  bk.querySelector('.prev').addEventListener('click',()=>go(bkP-1));bk.querySelector('.next').addEventListener('click',()=>go(bkP+1));
+  box.appendChild(bk);go(bkP)}
+/* v23: вариант B — плотная сетка по 4 (телефон 2) */
+function wGrid(box,data){const c=document.createElement('div');c.className='tiles';
+  data.forEach(gr=>gr.z.forEach((z,i)=>{const b=zChip(z);b.classList.add('tile');b.innerHTML='<em>'+(i===0?T(gr.g[0],gr.g[1]):'')+'</em><small>'+z[3]+'.–</small><span class="tn">'+T(z[1],z[2]).replace(/ (\S+)$/,'\u00a0$1')+'</span>';if(i===0)b.classList.add('first');c.appendChild(b)}));
+  box.appendChild(c)}
 function renderSum(){const list=$('#sum-list');list.innerHTML='';let price=0,time=0;const s=sel[mode];const data=zoneList();const save=$('#save');save.classList.remove('show');save.innerHTML='';const rows=[],notes=[];
   const pk=bestPkgs(s);const inPk=new Set(pk.flatMap(x=>x.p.need));
   pk.forEach(x=>{rows.push([pname(x.p),x.p.p,x.p.need.map(k=>{const z=data.find(o=>o[0]===k);return T(z[1],z[2])}).join(' + ')]);price+=x.p.p;time+=x.p.t;
@@ -839,7 +879,8 @@ function renderSum(){const list=$('#sum-list');list.innerHTML='';let price=0,tim
   const sm=$('#save-m');sm.classList.remove('show');sm.innerHTML='';if(notes.length){save.innerHTML=notes.join('<br>');save.classList.add('show');sm.innerHTML=save.innerHTML;sm.classList.add('show')}
   rows.forEach(r=>{const li=document.createElement('li');li.innerHTML='<span>'+r[0]+(r[2]?'<small>'+r[2]+'</small>':'')+'</span><span>CHF '+r[1]+'</span>';list.appendChild(li)});
   $('#sum-empty').style.display=rows.length?'none':'';$('#sum-price').textContent=price;$('#sum-time').textContent=rows.length?T('ca. ','approx. ')+fmt(time):T('Noch keine Zone gewählt','Nothing selected yet');$('.sum').classList.toggle('zero',!rows.length);}
-$$('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));renderZones();renderSum()}));
+$$('#vsw button').forEach(b=>{b.classList.toggle('on',b.dataset.v===VAR);b.addEventListener('click',()=>{VAR=b.dataset.v;$$('#vsw button').forEach(x=>x.classList.toggle('on',x===b));renderZones();glue(document.body);glueEnd(document.body);chipFit()})});
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>{$('#vsw').style.display=b.dataset.mode==='w'?'':'none';mode=b.dataset.mode;$$('.seg button').forEach(x=>x.classList.toggle('on',x===b));renderZones();renderSum()}));
 
 /* men cards */
 function renderMen(){const box=$('#mlist');box.innerHTML='';const zl=M.flatMap(g=>g.z);MP.forEach(p=>{const zs=p.need.map(k=>zl.find(z=>z[0]===k));const d=document.createElement('div');d.className='mcard';d.innerHTML='<b>'+p.n+'</b><span>'+zs.map(z=>'<span class="zn">'+T(z[1],z[2])+'</span>').join(' + ')+'</span><div class="mp"><i>CHF '+p.p+'</i><s>CHF '+zs.reduce((a,z)=>a+z[3],0)+'</s></div>';box.appendChild(d)})}
